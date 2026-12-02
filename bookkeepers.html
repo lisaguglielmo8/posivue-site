@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posivue for Bookkeepers and Accountants</title><meta name="description" content="Profit reports for your e-commerce clients, under your firm's name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1119;--bg2:#0f1722;--card:#121b27;--line:#223041;--text:#eef2f7;--muted:#9aa7b8;--green:#14d97e;--green-dim:#0e8f55;--amber:#f2b441;--red:#ff6b6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1119;--text:#eef2f7}}
+:root[data-theme="dark"]{--bg:#0b1119;--text:#eef2f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap">
+<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none" aria-label="Posivue">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#14d97e" stroke-width="2.4"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#0e8f55" stroke-width="2.4"/><circle cx="16" cy="16" r="3" fill="#14d97e"/><path d="M16 1.5v8M16 22.5v8M1.5 16h8M22.5 16h8" stroke="#14d97e" stroke-width="2.4"/></svg>
+<span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:24px;color:#eef2f7;letter-spacing:-.02em">Posi<span style="color:#14d97e">vue</span></span>
+</a>
+<nav style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:15px"><a href="/sellers" style="color:#c9d3df;text-decoration:none">For sellers</a><a href="/bookkeepers" style="color:#c9d3df;text-decoration:none">For bookkeepers</a><a href="#why" style="color:#c9d3df;text-decoration:none">Why Posivue</a><a href="#start" style="color:#c9d3df;text-decoration:none">Get started</a><a href="#files" style="color:#c9d3df;text-decoration:none">Files</a><a href="#sample" style="color:#c9d3df;text-decoration:none">Client report</a><a href="#pricing" style="color:#c9d3df;text-decoration:none">Pricing</a></nav>
+</div>
+<div id="top" class="wrap" style="padding-top:56px;padding-bottom:72px">
+<p style="color:#14d97e;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 14px">For bookkeepers and accountants</p>
+<h1 style="font-size:clamp(36px,6vw,60px);line-height:1.05;max-width:800px">Give every e-commerce client a real profit number.</h1>
+<p style="color:#9aa7b8;font-size:19px;max-width:660px;margin:18px 0 32px">Posivue turns your clients' Amazon, Shopify and Etsy exports into profit by channel and product, delivered as a report under your own firm's name.</p>
+<div style="max-width:660px;margin:-14px 0 30px;padding:14px 18px;border:1px solid rgba(20,217,126,.45);background:rgba(20,217,126,.10);border-radius:10px;color:#eef2f7;font-size:16px;line-height:1.5"><b style="color:#14d97e">Uploading files is just for now.</b> Direct connections to Amazon, Etsy and Shopify are coming. Once they're approved, your clients' orders flow in automatically, so nobody has to download anything.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#start" style="display:inline-block;background:#14d97e;color:#06210f;border-radius:10px;padding:14px 24px;font-weight:600;text-decoration:none">Get started</a>
+<a href="#sample" style="display:inline-block;color:#eef2f7;border:1px solid #2c3b4e;border-radius:10px;padding:14px 24px;font-weight:600;text-decoration:none">See a client report</a>
+</div>
+</div>
+</header>
+<style>
+.draft{background:#3a2a07;color:#f6d58a;text-align:center;font-size:14px;padding:9px 16px;border-bottom:1px solid #5a4417}
+.up{display:block;width:100%;background:#0b1119;border:1px dashed #3a4c62;border-radius:10px;padding:12px;color:var(--muted);font-size:14px}
+.up::file-selector-button{background:#1a2533;color:var(--text);border:1px solid #2c3b4e;border-radius:8px;padding:7px 12px;margin-right:12px;font:500 14px Inter,sans-serif;cursor:pointer}
+</style>
+<style>
+.band{border-top:1px solid var(--line);padding:72px 0}
+.band.alt{background:var(--bg2)}
+.eyebrow{color:var(--green);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+.h2{font-size:clamp(28px,4vw,40px);line-height:1.15}
+.lead{color:var(--muted);font-size:18px;max-width:680px;margin:14px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.step{color:var(--green);font-size:12px;font-weight:600;letter-spacing:.1em;margin-bottom:8px}
+</style>
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:32px}
+.form fieldset{border:0;padding:0;margin:0 0 28px}
+.form legend{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:18px;margin-bottom:14px;padding:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 20px}
+.field label,.qlabel{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.field .hint{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.form input[type=text],.form input[type=email],.form input[type=number],.form select,.form textarea{width:100%;background:#0b1119;color:var(--text);border:1px solid #2c3b4e;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+.full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;background:#0b1119;border:1px solid #2c3b4e;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;margin:0}
+.checks input{accent-color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#06210f;border:0;border-radius:10px;padding:14px 24px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #2c3b4e}
+.done{display:none;margin-top:20px;background:#0b1119;border:1px solid var(--green-dim);border-radius:12px;padding:18px}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;color:#c9d3df;max-height:220px;overflow:auto;background:#0f1722;border-radius:8px;padding:12px;margin:12px 0}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+</style>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tabs button{background:transparent;color:var(--muted);border:1px solid #2c3b4e;border-radius:999px;padding:8px 18px;font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#06210f}
+.panel{margin-top:18px}
+.js .panel[hidden]{display:none}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.files li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:28px 1fr;gap:4px 12px}
+.files .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#0e3a26;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.files strong{font-weight:600}
+.files .where{color:var(--muted);font-size:14px;grid-column:2}
+.files strong{grid-column:2}
+.tag{display:inline-block;font-size:12px;color:var(--amber);border:1px solid #5a4417;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tbl td.num,.tbl th.num{text-align:right}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.banner{display:flex;gap:12px;align-items:flex-start;background:#0e2a1d;border:1px solid var(--green-dim);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:15px}
+</style>
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.kpi{background:#0b1119;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:26px;margin-top:2px}
+.kpi .v.g{color:var(--green)}
+.report{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:32px}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:#1a2533;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--green);border-radius:6px}
+.bar .t i.low{background:var(--amber)}
+.sub{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;margin:28px 0 10px}
+.look{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.look li{border-left:3px solid var(--amber);background:#0b1119;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
+.look b{color:var(--text)}
+.look span{color:var(--muted)}
+</style>
+<section class="band alt" id="why">
+<div class="wrap">
+<p class="eyebrow">Why firms use Posivue</p>
+<h2 class="h2">More value for clients, fewer hours for you</h2>
+<p class="lead">You keep your clients' books tidy. Posivue builds the profit report in minutes, so your work is worth more to them and you can take on more clients without more hours.</p>
+<div class="grid3">
+<div class="card"><h3>Client profit, not just sales</h3><p>Margin by channel and product after fees, landed cost, ads, shipping and refunds.</p></div>
+<div class="card"><h3>Accountant pack every month</h3><p>P&amp;L, fees by type, overhead and journal lines in one download. You post them in QuickBooks or Xero.</p></div>
+<div class="card"><h3>Several clients, one login</h3><p>The Premier plan covers multiple businesses. Clients can also invite you as a view-only accountant.</p></div>
+</div>
+
+<h3 id="start" style="font-size:24px;margin-top:56px">Tell us about your firm</h3>
+<p class="note" style="font-size:16px">About 5 minutes. Then send one client's files and we'll return that client's margin report and accountant pack.</p>
+<form class="form" id="firmForm" name="bookkeeper-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-live="1" enctype="multipart/form-data" data-subject="Posivue partner intake: bookkeeper or accountant" style="margin-top:20px">
+<input type="hidden" name="subject" value="New bookkeeper partner intake"><p style="display:none"><label>Leave this empty <input name="bot-field"></label></p>
+<fieldset><legend>About your firm</legend><div class="fgrid">
+<div class="field"><label for="f_name">Your name</label><input id="f_name" name="Name" type="text" required></div>
+<div class="field"><label for="f_email">Email</label><input id="f_email" name="Email" type="email" required></div>
+<div class="field"><label for="f_firm">Firm name</label><input id="f_firm" name="Firm" type="text" required></div>
+<div class="field"><label for="f_role">Your role</label><select id="f_role" name="Role"><option value="">Choose one</option><option>Freelance bookkeeper</option><option>Bookkeeping firm owner</option><option>Accountant or CPA</option><option>Fractional CFO</option><option>Other</option></select></div>
+</div></fieldset>
+
+<fieldset><legend>Your e-commerce clients</legend><div class="fgrid">
+<div class="field"><label for="f_clients">How many e-commerce clients?</label><select id="f_clients" name="E-commerce clients"><option value="">Choose one</option><option>1 to 3</option><option>4 to 10</option><option>11 to 25</option><option>More than 25</option></select></div>
+<div class="field"><span class="qlabel">Channels they sell on</span><div class="checks">
+<label><input type="checkbox" name="Client channels[]" value="Shopify">Shopify</label>
+<label><input type="checkbox" name="Client channels[]" value="Amazon">Amazon</label>
+<label><input type="checkbox" name="Client channels[]" value="Etsy">Etsy</label>
+<label><input type="checkbox" name="Client channels[]" value="Other">Other</label></div></div>
+<div class="field"><label for="f_ledger">Ledger you use</label><select id="f_ledger" name="Ledger"><option value="">Choose one</option><option>QuickBooks Online</option><option>Xero</option><option>Both</option><option>Other</option></select></div>
+<div class="field"><label for="f_close">How often you close the books</label><select id="f_close" name="Close cadence"><option value="">Choose one</option><option>Monthly</option><option>Quarterly</option><option>Mixed</option></select></div>
+<div class="field"><label for="f_conn">Connector you use today, if any <span class="hint">A2X, Link My Books, Synder, and what it costs per client</span></label><input id="f_conn" name="Current connector and cost" type="text"></div>
+<div class="field"><label for="f_sku">Do you track product cost per SKU for clients?</label><select id="f_sku" name="Per-SKU cost tracking"><option value="">Choose one</option><option>Yes</option><option>For some clients</option><option>No, COGS is one line</option></select></div>
+</div></fieldset>
+
+<fieldset><legend>How you'd work with Posivue</legend><div class="fgrid">
+<div class="field"><label for="f_accts">Do you split fees, shipping, ads and COGS into separate accounts?</label><select id="f_accts" name="Separate accounts"><option value="">Choose one</option><option>Yes, I'll send the account names</option><option>Partly</option><option>No</option></select></div>
+<div class="field"><label for="f_who">Who should get each client's report?</label><select id="f_who" name="Report goes to"><option value="">Choose one</option><option>Me, and I pass it on</option><option>The client, with me copied</option></select></div>
+<div class="field"><label for="f_login">Will clients log in to Posivue themselves?</label><select id="f_login" name="Client logins"><option value="">Choose one</option><option>Yes</option><option>No, only my firm</option><option>Depends on the client</option></select></div>
+<div class="field"><label for="f_first">First client to try <span class="hint">Business name, channels and period</span></label><input id="f_first" name="First client" type="text"></div>
+</div></fieldset>
+
+<fieldset><legend>Your branding on client reports</legend><div class="fgrid">
+<div class="field"><label for="f_brand">Name to show on reports <span class="hint">Your firm, or your own name</span></label><input id="f_brand" name="Report brand name" type="text" placeholder="For example Brightline Bookkeeping"></div>
+<div class="field"><label for="f_prep">Prepared by <span class="hint">The person clients should contact</span></label><input id="f_prep" name="Prepared by" type="text"></div>
+<div class="field"><label for="f_logo">Logo <span class="hint">Optional. PNG, JPG or SVG</span></label><input class="up" id="f_logo" name="Logo" type="file" accept=".png,.jpg,.jpeg,.svg"></div>
+<div class="field"><label for="f_color">Brand color <span class="hint">Optional</span></label><input id="f_color" name="Brand color" type="text" placeholder="For example #1f6feb"></div>
+</div></fieldset>
+<fieldset><legend>Upload your first client's files</legend><p class="note" style="margin:-6px 0 14px">One file per box, up to 8 MB in total. Upload what you have now and we'll tell you if anything is missing. Larger files can go to hello@posivue.com.</p><div class="fgrid"><div class="field"><label for="b1">Client channel file 1 <span class="hint">Orders or transaction export</span></label><input class="up" id="b1" name="Client channel file 1" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b2">Client channel file 2 <span class="hint">Payouts or statement</span></label><input class="up" id="b2" name="Client channel file 2" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b3">Client channel file 3 <span class="hint">Optional</span></label><input class="up" id="b3" name="Client channel file 3" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b4">Client channel file 4 <span class="hint">Optional</span></label><input class="up" id="b4" name="Client channel file 4" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b5">Client product cost sheet <span class="hint">One row per SKU</span></label><input class="up" id="b5" name="Client product cost sheet" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b6">Profit and loss <span class="hint">Same period, from QuickBooks or Xero</span></label><input class="up" id="b6" name="Profit and loss" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b7">Marketplace deposits <span class="hint">Bank or clearing account</span></label><input class="up" id="b7" name="Marketplace deposits" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div><div class="field"><label for="b8">Chart of accounts <span class="hint">Optional</span></label><input class="up" id="b8" name="Chart of accounts" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf"></div></div></fieldset>
+<button class="btn" type="submit">Send my answers and files</button>
+<p class="note">Your answers and files come straight to Posivue. We reply within 3 business days, and we'll email you if anything is missing.</p>
+<div class="done" role="status"><strong>Thanks, this is where the confirmation shows.</strong> In this draft nothing was sent. On posivue.com your answers and files go straight to Posivue.</div>
+</form>
+
+<h3 style="font-size:24px;margin-top:56px">Files to send for each client</h3>
+<p class="note" style="font-size:16px">The client's channel files (where to find them is just below), plus three items from the books so the report ties out.</p>
+<ol class="files" style="margin-top:16px">
+<li><span class="n">1</span><strong>Channel exports and product cost sheet</strong><span class="where">For the client's channels and period, listed below</span></li>
+<li><span class="n">2</span><strong>Profit and loss for the same period</strong><span class="where">From QuickBooks Online or Xero, to tie Posivue's totals to the books</span></li>
+<li><span class="n">3</span><strong>Marketplace deposits</strong><span class="where">Bank or clearing account deposits from each marketplace, to match payouts</span></li>
+<li><span class="n">4</span><strong>Chart of accounts <span class="tag">Optional</span></strong><span class="where">So the journal lines use your account names</span></li>
+</ol>
+
+</div>
+</section>
+<section class="band" id="files">
+<div class="wrap">
+<p class="eyebrow">Where to find each client's files</p>
+<h2 class="h2">Channel exports</h2>
+<p class="lead">Download these for the same period as your close. Until one-click store connections are approved, these files are all Posivue needs, and it never touches the client's store.</p>
+<div class="tabs" role="tablist" aria-label="Channel">
+<button role="tab" aria-selected="true" data-tab="shopify">Shopify</button>
+<button role="tab" aria-selected="false" data-tab="amazon">Amazon</button>
+<button role="tab" aria-selected="false" data-tab="etsy">Etsy</button>
+<button role="tab" aria-selected="false" data-tab="all">Every seller</button>
+</div>
+
+<div class="panel" data-panel="shopify">
+<h3 style="font-size:20px;margin:6px 0 12px">Shopify</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Orders export, all fields, CSV</strong><span class="where">Shopify admin › Orders › Export › choose the date range › CSV for Excel</span></li>
+<li><span class="n">2</span><strong>Payouts export</strong><span class="where">Shopify admin › Finance (or Settings › Payments) › Payouts › Export, for the same dates</span></li>
+<li><span class="n">3</span><strong>Products export</strong><span class="where">Shopify admin › Products › Export › All products</span></li>
+</ol>
+</div>
+
+<div class="panel" data-panel="amazon" hidden>
+<h3 style="font-size:20px;margin:6px 0 12px">Amazon</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Date Range transaction report</strong><span class="where">Seller Central › Payments › Reports Repository › Transaction › request the report for your dates › download CSV</span></li>
+<li><span class="n">2</span><strong>Advertised product report <span class="tag">If you run ads</span></strong><span class="where">Amazon Ads console › Measurement and reporting › Sponsored ads reports › Sponsored Products › Advertised product</span></li>
+<li><span class="n">3</span><strong>FBA storage and inventory fees <span class="tag">If you use FBA</span></strong><span class="where">Seller Central › Reports › Fulfillment › Payments › Monthly storage fees</span></li>
+</ol>
+</div>
+
+<div class="panel" data-panel="etsy" hidden>
+<h3 style="font-size:20px;margin:6px 0 12px">Etsy</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Orders CSV and Order Items CSV</strong><span class="where">Shop Manager › Settings › Options › Download Data › pick the month and year for each</span></li>
+<li><span class="n">2</span><strong>Payment account monthly statement CSV</strong><span class="where">Shop Manager › Finances › Payment account › Download CSV, one per month</span></li>
+</ol>
+</div>
+
+<div class="panel" data-panel="all" hidden>
+<h3 style="font-size:20px;margin:6px 0 12px">Every seller</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Product cost sheet</strong><span class="where">One row per SKU. Copy the template below into a spreadsheet and send it as CSV or Excel.</span></li>
+<li><span class="n">2</span><strong>Invoices from outside the marketplaces <span class="tag">Optional</span></strong><span class="where">Shipping labels (Pirate Ship, ShipStation), 3PL bills, Meta or Google Ads, so those costs are counted too</span></li>
+</ol>
+<div class="scroll" style="margin-top:16px"><table class="tbl" id="costTemplate">
+<thead><tr><th>SKU</th><th>Product name</th><th>Channel(s)</th><th class="num">Unit cost</th><th class="num">Inbound freight / unit</th><th class="num">Duties / unit</th><th class="num">Packaging / unit</th><th>Cost effective date</th></tr></thead>
+<tbody><tr><td>LAV-SER-30</td><td>Lavender sleep serum 30ml</td><td>Shopify; Amazon</td><td class="num">4.20</td><td class="num">0.60</td><td class="num">0.15</td><td class="num">0.35</td><td>2026-08-01</td></tr>
+<tr><td>CALM-TEA-20</td><td>Calm tea, 20 bags</td><td>Etsy</td><td class="num">1.80</td><td class="num">0.25</td><td class="num">0.00</td><td class="num">0.40</td><td>2026-08-01</td></tr></tbody></table></div>
+<p style="margin-top:14px"><button class="btn ghost" type="button" id="copyTemplate">Copy template</button> <span class="note" id="copyNote"></span></p>
+</div>
+</div>
+</section>
+<style>
+.cr{background:#fff;color:#1d2533;border-radius:18px;padding:28px;margin-top:32px;font-family:Inter,sans-serif}
+.cr h3,.cr h4{color:#1d2533}
+.cr .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid #1f6feb;padding-bottom:16px}
+.cr .mark{width:44px;height:44px;border-radius:10px;background:#1f6feb;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif}
+.cr .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.cr .k div{background:#f3f6fa;border-radius:10px;padding:12px 14px}
+.cr .k span{display:block;color:#5b6778;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.cr .k b{font-family:"Plus Jakarta Sans",sans-serif;font-size:22px}
+.cr table{width:100%;border-collapse:collapse;font-size:14px}
+.cr th,.cr td{padding:9px 10px;border-bottom:1px solid #e3e8ef;text-align:left;white-space:nowrap}
+.cr th{color:#5b6778;font-weight:500;font-size:12px;text-transform:uppercase}
+.cr .n{text-align:right}
+.cr .wrapt{overflow-x:auto}
+.cr ol{padding-left:20px;margin:0}
+.cr li{margin-bottom:8px}
+.cr .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#7a8596;font-size:12px;border-top:1px solid #e3e8ef;margin-top:24px;padding-top:12px}
+</style>
+<section class="band alt" id="sample">
+<div class="wrap">
+<p class="eyebrow">Client-facing, under your name</p>
+<h2 class="h2">The report your client sees</h2>
+<p class="lead">Each client report carries your firm's name, logo and color, with you as the contact. Posivue appears only as a small note at the bottom. Sample data and a made-up firm.</p>
+<div class="cr">
+<div class="top">
+<div style="display:flex;align-items:center;gap:12px"><div class="mark">BB</div><div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px">Brightline Bookkeeping</div><div style="color:#5b6778;font-size:13px">Prepared by Jordan Reyes · jordan@example.com</div></div></div>
+<div style="text-align:right"><div style="font-weight:700">Profit report: Example Wellness Co.</div><div style="color:#5b6778;font-size:13px">Aug 1 to Oct 31, 2026</div></div>
+</div>
+<div class="k">
+<div><span>Net sales</span><b>$34,200</b></div>
+<div><span>Net profit</span><b style="color:#1f6feb">$9,367</b></div>
+<div><span>Net margin</span><b style="color:#1f6feb">27.4%</b></div>
+<div><span>Fees and fulfillment</span><b>$8,693</b></div>
+</div>
+<h4 style="margin:24px 0 8px;font-size:16px">Profit by channel</h4>
+<div class="wrapt"><table><thead><tr><th>Channel</th><th class="n">Net sales</th><th class="n">Contribution</th><th class="n">Margin</th></tr></thead><tbody>
+<tr><td>Shopify</td><td class="n">$11,400</td><td class="n">$4,940</td><td class="n">43.3%</td></tr>
+<tr><td>Etsy</td><td class="n">$4,200</td><td class="n">$1,477</td><td class="n">35.2%</td></tr>
+<tr><td>Amazon FBA</td><td class="n">$18,600</td><td class="n">$4,300</td><td class="n" style="color:#b7791f">23.1%</td></tr>
+</tbody></table></div>
+<h4 style="margin:24px 0 8px;font-size:16px">Our recommendations</h4>
+<ol>
+<li><b>Reprice the magnesium sleep spray on Amazon.</b> It keeps 3.5 cents per dollar after FBA fees and ads. A $2 increase adds about $1,000 a quarter.</li>
+<li><b>Watch Amazon fees.</b> Fees and FBA take 34% of Amazon sales, against 12% on Shopify.</li>
+<li><b>Review Etsy Offsite Ads.</b> They cost $210, 5% of Etsy sales, this quarter.</li>
+</ol>
+<div class="foot"><span>Questions? Contact Jordan Reyes at Brightline Bookkeeping.</span><span>Profit data by Posivue</span></div>
+</div>
+<h3 style="font-size:24px;margin-top:56px">Your accountant pack, for you</h3>
+<p class="note" style="font-size:16px">Each month's pack, alongside the margin report above. Sample data.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px">
+<div class="scroll"><table class="tbl">
+<thead><tr><th>October 2026 P&amp;L</th><th class="num">Amount</th></tr></thead>
+<tbody>
+<tr><td>Net sales, all channels</td><td class="num">$11,800</td></tr>
+<tr><td>Marketplace and payment fees</td><td class="num">($1,270)</td></tr>
+<tr><td>Fulfillment and shipping</td><td class="num">($1,720)</td></tr>
+<tr><td>Advertising</td><td class="num">($1,510)</td></tr>
+<tr><td>Cost of goods sold</td><td class="num">($3,470)</td></tr>
+<tr><td>Packaging</td><td class="num">($115)</td></tr>
+<tr><td>Overhead</td><td class="num">($450)</td></tr>
+<tr><td><b>Net profit</b></td><td class="num" style="color:var(--green)"><b>$3,265 (27.7%)</b></td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Amazon journal, Oct 2026</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+<tbody>
+<tr><td>Amazon clearing (payout)</td><td class="num">$4,030</td><td class="num"></td></tr>
+<tr><td>Marketplace fees</td><td class="num">$960</td><td class="num"></td></tr>
+<tr><td>Fulfillment fees (FBA)</td><td class="num">$1,210</td><td class="num"></td></tr>
+<tr><td>Refunds and returns</td><td class="num">$200</td><td class="num"></td></tr>
+<tr><td>Sales: Amazon</td><td class="num"></td><td class="num">$6,400</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>$6,400</b></td><td class="num"><b>$6,400</b></td></tr>
+</tbody></table></div>
+</div>
+<p class="note">Posivue doesn't post into QuickBooks or Xero. You post the journal lines yourself after matching the payout to the bank deposit.</p>
+</div>
+</section>
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
+.price.hl{border-color:var(--green)}
+.price .amt{font-family:"Plus Jakarta Sans",sans-serif;font-size:40px;font-weight:800;margin:8px 0 2px}
+.price .amt small{font-size:16px;color:var(--muted);font-weight:500}
+.price p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.badge{position:absolute;top:-12px;left:22px;background:var(--green);color:#06210f;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.offer{margin-top:24px;background:#0e2a1d;border:1px solid var(--green-dim);border-radius:14px;padding:18px 22px}
+</style>
+<section class="band" id="pricing">
+<div class="wrap">
+<p class="eyebrow">Pricing</p>
+<h2 class="h2">Simple monthly pricing</h2>
+<p class="lead">Every plan includes the dashboard, reports and Ask Posivue, and room for up to 10 people. Start for $9 a month and cancel anytime.</p>
+<div class="prices">
+<div class="price"><h3 style="font-size:20px">Starter</h3><div class="amt">$9<small> / month</small></div><p style="margin:2px 0 0;font-size:14px;color:#9aa7b8">Early rate, then $19 a month once direct connections are live.</p><p>One store per marketplace. A good start for a single seller.</p></div>
+<div class="price"><h3 style="font-size:20px">Pro</h3><div class="amt">$24<small> / month</small></div><p style="margin:2px 0 0;font-size:14px;color:#9aa7b8">Early rate, then $49 a month once direct connections are live.</p><p>Multiple stores on each marketplace. For sellers with more than one shop.</p></div>
+<div class="price hl"><span class="badge">For bookkeepers</span><h3 style="font-size:20px">Premier</h3><div class="amt">$49<small> / month</small></div><p style="margin:2px 0 0;font-size:14px;color:#9aa7b8">Early rate, then $99 a month once direct connections are live.</p><p>Several businesses under one login. Built for bookkeepers and agencies.</p></div>
+</div>
+<div class="offer"><b>Early rates while Posivue runs on file uploads.</b> <span style="color:#c9d3df">Prices move to $19, $49 and $99 a month once direct connections to Amazon, Etsy and Shopify are live. Firms can join on the partner plan, below.</span></div>
+<h3 style="font-size:24px;margin:48px 0 6px">Partner plan for firms</h3>
+<p class="lead" style="margin:0">Offer client profit reports as a new paid service. You set the price, and every report carries your firm's name.</p>
+<div class="prices">
+<div class="price hl"><span class="badge">Early partner rate</span><h3 style="font-size:20px">Partner plan</h3><div class="amt">$49<small> / month</small></div><p>Covers up to 5 clients, plus $10 a month for each client after that. This rate applies while Posivue runs on file uploads, and moves to $99 a month once direct connections are live.</p></div>
+<div class="price"><h3 style="font-size:20px">What it can earn you</h3><div class="amt">$125<small> / month</small></div><p>For example, charge 5 clients $25 a month each for their profit report. You bring in $125 and pay $49. What you charge is up to you.</p></div>
+<div class="price"><h3 style="font-size:20px">Coming next</h3><div class="amt" style="font-size:24px">No more downloads</div><p>Direct connections to Amazon, Etsy and Shopify are on the way. Once they're approved, client orders flow in automatically, so neither you nor your clients download a thing.</p></div>
+</div>
+<p style="color:var(--muted);font-size:15px;margin-top:14px">Questions about partnering? Email <a href="mailto:hello@posivue.com?subject=Posivue%20partner%20pricing">hello@posivue.com</a>.</p>
+<div style="text-align:center;margin-top:48px">
+<h2 class="h2">Find out what you really keep</h2>
+<p class="lead" style="margin:12px auto 24px">Send one client's files and see their report, or try Posivue yourself for 14 days.</p>
+<a class="btn" href="#start">Get started</a> <a class="btn ghost" href="https://app.posivue.com/" target="_blank" rel="noopener">Start for $9</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top:1px solid #223041;padding:28px 0;color:#7d8a9b;font-size:13px">
+<div class="wrap">© Posivue · <a href="mailto:hello@posivue.com" style="color:#9aa7b8">hello@posivue.com</a><br>Amazon, Shopify and Etsy are trademarks of their respective owners. Posivue is not affiliated with or endorsed by them.</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// Channel tabs
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.panel!==b.dataset.tab});
+  });
+});
+function copyText(t,done){
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true)}catch(e){done(false)}ta.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)}else{fallback()}
+}
+// Cost template copy as CSV
+var ct=document.getElementById('copyTemplate');
+if(ct)ct.addEventListener('click',function(){
+  var rows=[].map.call(document.querySelectorAll('#costTemplate tr'),function(r){return [].map.call(r.children,function(c){var s=c.textContent;return /[,"]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')}).join('\n');
+  copyText(rows,function(ok){document.getElementById('copyNote').textContent=ok?'Copied. Paste it into a spreadsheet.':'Select the table to copy it.'});
+});
+</script>
+<script>
+(function(){
+document.querySelectorAll('form[data-live]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]'),done=f.querySelector('.done');
+    var size=0;[].forEach.call(f.querySelectorAll('input[type=file]'),function(i){if(i.files[0])size+=i.files[0].size});
+    if(size>7.5*1024*1024){done.innerHTML='<strong>Your files are over 8 MB in total.</strong> Send the form without the biggest files, then email those to hello@posivue.com.';done.classList.add('show');done.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch('/',{method:'POST',body:new FormData(f)}).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      f.querySelectorAll('fieldset').forEach(function(x){x.style.display='none'});btn.style.display='none';
+      done.innerHTML='<strong>Thanks, we have your answers and files.</strong> You will hear from us at the email you gave within 3 business days, and we will let you know if anything is missing.';
+      done.classList.add('show');done.scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='Try again';
+      done.innerHTML='<strong>That did not go through.</strong> Please try again, or email your answers and files to hello@posivue.com.';done.classList.add('show');
+    });
+  });
+});
+})();
+</script>
+</body>
+</html>

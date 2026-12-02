@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posivue for Sellers: see your real profit</title><meta name="description" content="See your real profit across Amazon, Shopify and Etsy. Plans start at $9 a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1119;--bg2:#0f1722;--card:#121b27;--line:#223041;--text:#eef2f7;--muted:#9aa7b8;--green:#14d97e;--green-dim:#0e8f55;--amber:#f2b441;--red:#ff6b6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1119;--text:#eef2f7}}
+:root[data-theme="dark"]{--bg:#0b1119;--text:#eef2f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap">
+<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none" aria-label="Posivue">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#14d97e" stroke-width="2.4"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#0e8f55" stroke-width="2.4"/><circle cx="16" cy="16" r="3" fill="#14d97e"/><path d="M16 1.5v8M16 22.5v8M1.5 16h8M22.5 16h8" stroke="#14d97e" stroke-width="2.4"/></svg>
+<span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:24px;color:#eef2f7;letter-spacing:-.02em">Posi<span style="color:#14d97e">vue</span></span>
+</a>
+<nav style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:15px"><a href="/sellers" style="color:#c9d3df;text-decoration:none">For sellers</a><a href="/bookkeepers" style="color:#c9d3df;text-decoration:none">For bookkeepers</a><a href="#how" style="color:#c9d3df;text-decoration:none">How it works</a><a href="#files" style="color:#c9d3df;text-decoration:none">Files</a><a href="#sample" style="color:#c9d3df;text-decoration:none">Sample report</a><a href="#pricing" style="color:#c9d3df;text-decoration:none">Pricing</a></nav>
+</div>
+<div id="top" class="wrap" style="padding-top:56px;padding-bottom:72px">
+<p style="color:#14d97e;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 14px">Profit reports for Amazon, Shopify and Etsy sellers</p>
+<h1 style="font-size:clamp(36px,6vw,60px);line-height:1.05;max-width:800px">Find out what you actually keep from every sale.</h1>
+<p style="color:#9aa7b8;font-size:19px;max-width:660px;margin:18px 0 32px">Upload the order files you can already download and see a margin report showing profit by channel and product, after fees, product costs, ads, shipping and refunds.</p>
+<div style="max-width:660px;margin:-14px 0 30px;padding:14px 18px;border:1px solid rgba(20,217,126,.45);background:rgba(20,217,126,.10);border-radius:10px;color:#eef2f7;font-size:16px;line-height:1.5"><b style="color:#14d97e">Uploading files is just for now.</b> Direct connections to Amazon, Etsy and Shopify are coming. Once they're approved, your orders flow in automatically, so you won't have to download anything.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="https://app.posivue.com/" style="display:inline-block;background:#14d97e;color:#06210f;border-radius:10px;padding:14px 24px;font-weight:600;text-decoration:none">Start for $9</a>
+<a href="#sample" style="display:inline-block;color:#eef2f7;border:1px solid #2c3b4e;border-radius:10px;padding:14px 24px;font-weight:600;text-decoration:none">See a sample report</a>
+</div>
+</div>
+</header>
+<style>
+.draft{background:#3a2a07;color:#f6d58a;text-align:center;font-size:14px;padding:9px 16px;border-bottom:1px solid #5a4417}
+.up{display:block;width:100%;background:#0b1119;border:1px dashed #3a4c62;border-radius:10px;padding:12px;color:var(--muted);font-size:14px}
+.up::file-selector-button{background:#1a2533;color:var(--text);border:1px solid #2c3b4e;border-radius:8px;padding:7px 12px;margin-right:12px;font:500 14px Inter,sans-serif;cursor:pointer}
+</style>
+<style>
+.band{border-top:1px solid var(--line);padding:72px 0}
+.band.alt{background:var(--bg2)}
+.eyebrow{color:var(--green);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+.h2{font-size:clamp(28px,4vw,40px);line-height:1.15}
+.lead{color:var(--muted);font-size:18px;max-width:680px;margin:14px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.step{color:var(--green);font-size:12px;font-weight:600;letter-spacing:.1em;margin-bottom:8px}
+</style>
+<section class="band alt" id="how">
+<div class="wrap">
+<p class="eyebrow">What Posivue does</p>
+<h2 class="h2">Marketplace reports show sales. Posivue shows profit.</h2>
+<p class="lead">Posivue pulls your Amazon, Shopify and Etsy numbers into one view and counts every fee, product cost, ad and refund against each sale, so you can see which products and stores actually make money.</p>
+<div class="grid3">
+<div class="card"><div class="step">STEP 1</div><h3>Upload your order files</h3><p>The order and payment reports you can already download. Posivue works from files, so it never touches your store.</p></div>
+<div class="card"><div class="step">STEP 2</div><h3>Add your costs once</h3><p>What each product costs you, plus freight, duties and packaging. Ad spend and overhead are shared across your stores.</p></div>
+<div class="card"><div class="step">STEP 3</div><h3>See what you keep</h3><p>Profit by store and product, a fee audit, and a short list each week of what to fix first.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:32px}
+.form fieldset{border:0;padding:0;margin:0 0 28px}
+.form legend{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:18px;margin-bottom:14px;padding:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 20px}
+.field label,.qlabel{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.field .hint{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.form input[type=text],.form input[type=email],.form input[type=number],.form select,.form textarea{width:100%;background:#0b1119;color:var(--text);border:1px solid #2c3b4e;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+.full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;background:#0b1119;border:1px solid #2c3b4e;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;margin:0}
+.checks input{accent-color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#06210f;border:0;border-radius:10px;padding:14px 24px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #2c3b4e}
+.done{display:none;margin-top:20px;background:#0b1119;border:1px solid var(--green-dim);border-radius:12px;padding:18px}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;color:#c9d3df;max-height:220px;overflow:auto;background:#0f1722;border-radius:8px;padding:12px;margin:12px 0}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+</style>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tabs button{background:transparent;color:var(--muted);border:1px solid #2c3b4e;border-radius:999px;padding:8px 18px;font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#06210f}
+.panel{margin-top:18px}
+.js .panel[hidden]{display:none}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.files li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:28px 1fr;gap:4px 12px}
+.files .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#0e3a26;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.files strong{font-weight:600}
+.files .where{color:var(--muted);font-size:14px;grid-column:2}
+.files strong{grid-column:2}
+.tag{display:inline-block;font-size:12px;color:var(--amber);border:1px solid #5a4417;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tbl td.num,.tbl th.num{text-align:right}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.banner{display:flex;gap:12px;align-items:flex-start;background:#0e2a1d;border:1px solid var(--green-dim);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:15px}
+</style>
+<section class="band alt" id="files">
+<div class="wrap">
+<p class="eyebrow">Where to find your files</p>
+<h2 class="h2">The files Posivue needs</h2>
+<p class="lead">Download these for the same date range on each channel you use, then upload them in Posivue.</p>
+<div class="banner"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#14d97e;flex:none;margin-top:7px"></span><span>One-click store connections for Shopify, Amazon and Etsy are on the way. Until they're approved, these files give Posivue everything it needs, and Posivue never touches your store.</span></div>
+
+<div class="tabs" role="tablist" aria-label="Channel">
+<button role="tab" aria-selected="true" data-tab="shopify">Shopify</button>
+<button role="tab" aria-selected="false" data-tab="amazon">Amazon</button>
+<button role="tab" aria-selected="false" data-tab="etsy">Etsy</button>
+<button role="tab" aria-selected="false" data-tab="all">Every seller</button>
+</div>
+
+<div class="panel" data-panel="shopify">
+<h3 style="font-size:20px;margin:6px 0 12px">Shopify</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Orders export, all fields, CSV</strong><span class="where">Shopify admin › Orders › Export › choose the date range › CSV for Excel</span></li>
+<li><span class="n">2</span><strong>Payouts export</strong><span class="where">Shopify admin › Finance (or Settings › Payments) › Payouts › Export, for the same dates</span></li>
+<li><span class="n">3</span><strong>Products export</strong><span class="where">Shopify admin › Products › Export › All products</span></li>
+</ol>
+</div>
+
+<div class="panel" data-panel="amazon" hidden>
+<h3 style="font-size:20px;margin:6px 0 12px">Amazon</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Date Range transaction report</strong><span class="where">Seller Central › Payments › Reports Repository › Transaction › request the report for your dates › download CSV</span></li>
+<li><span class="n">2</span><strong>Advertised product report <span class="tag">If you run ads</span></strong><span class="where">Amazon Ads console › Measurement and reporting › Sponsored ads reports › Sponsored Products › Advertised product</span></li>
+<li><span class="n">3</span><strong>FBA storage and inventory fees <span class="tag">If you use FBA</span></strong><span class="where">Seller Central › Reports › Fulfillment › Payments › Monthly storage fees</span></li>
+</ol>
+</div>
+
+<div class="panel" data-panel="etsy" hidden>
+<h3 style="font-size:20px;margin:6px 0 12px">Etsy</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Orders CSV and Order Items CSV</strong><span class="where">Shop Manager › Settings › Options › Download Data › pick the month and year for each</span></li>
+<li><span class="n">2</span><strong>Payment account monthly statement CSV</strong><span class="where">Shop Manager › Finances › Payment account › Download CSV, one per month</span></li>
+</ol>
+</div>
+
+<div class="panel" data-panel="all" hidden>
+<h3 style="font-size:20px;margin:6px 0 12px">Every seller</h3>
+<ol class="files">
+<li><span class="n">1</span><strong>Product cost sheet</strong><span class="where">One row per SKU. If a cost changed during the period, add a new row with the new cost and the date it started. Copy the template below into a spreadsheet and send it as CSV or Excel.</span></li>
+<li><span class="n">2</span><strong>Invoices from outside the marketplaces <span class="tag">Optional</span></strong><span class="where">Shipping labels (Pirate Ship, ShipStation), 3PL bills, Meta or Google Ads, so those costs are counted too</span></li>
+</ol>
+<div class="scroll" style="margin-top:16px"><table class="tbl" id="costTemplate">
+<thead><tr><th>SKU</th><th>Product name</th><th>Channel(s)</th><th class="num">Unit cost</th><th class="num">Inbound freight / unit</th><th class="num">Duties / unit</th><th class="num">Packaging / unit</th><th>Cost effective date</th></tr></thead>
+<tbody><tr><td>LAV-SER-30</td><td>Lavender sleep serum 30ml</td><td>Shopify; Amazon</td><td class="num">4.20</td><td class="num">0.60</td><td class="num">0.15</td><td class="num">0.35</td><td>2026-08-01</td></tr>
+<tr><td>CALM-TEA-20</td><td>Calm tea, 20 bags</td><td>Etsy</td><td class="num">1.80</td><td class="num">0.25</td><td class="num">0.00</td><td class="num">0.40</td><td>2026-08-01</td></tr></tbody></table></div>
+<p style="margin-top:14px"><button class="btn ghost" type="button" id="copyTemplate">Copy template</button> <span class="note" id="copyNote"></span></p>
+</div>
+<p class="note" style="margin-top:22px">Tip: name files like <code>storename_channel_report_start-end.csv</code> so nothing gets mixed up.</p>
+</div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.kpi{background:#0b1119;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:26px;margin-top:2px}
+.kpi .v.g{color:var(--green)}
+.report{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:32px}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:#1a2533;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--green);border-radius:6px}
+.bar .t i.low{background:var(--amber)}
+.sub{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;margin:28px 0 10px}
+.look{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.look li{border-left:3px solid var(--amber);background:#0b1119;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
+.look b{color:var(--text)}
+.look span{color:var(--muted)}
+</style>
+<section class="band" id="sample">
+<div class="wrap">
+<p class="eyebrow">What you get back</p>
+<h2 class="h2">Your margin report</h2>
+<p class="lead">Profit for every channel and product, lowest margin first, with up to three fixes worth acting on. This sample uses made-up numbers for an example shop.</p>
+<div class="report">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline">
+<h3 style="font-size:20px">Example Wellness Co.</h3><span class="note" style="margin:0">Aug 1 to Oct 31, 2026 · Sample data</span></div>
+<div class="kpis">
+<div class="kpi"><div class="l">Net sales</div><div class="v">$34,200</div></div>
+<div class="kpi"><div class="l">Channel costs</div><div class="v">$23,483</div></div>
+<div class="kpi"><div class="l">Overhead</div><div class="v">$1,350</div></div>
+<div class="kpi"><div class="l">Net profit</div><div class="v g">$9,367</div></div>
+<div class="kpi"><div class="l">Net margin</div><div class="v g">27.4%</div></div>
+</div>
+
+<h4 class="sub">Margin by channel, after fees, shipping, ads and product cost</h4>
+<div class="bars">
+<div class="bar"><span>Shopify</span><span class="t"><i style="width:86.6%"></i></span><b>43.3%</b></div>
+<div class="bar"><span>Etsy</span><span class="t"><i style="width:70.4%"></i></span><b>35.2%</b></div>
+<div class="bar"><span>Amazon FBA</span><span class="t"><i class="low" style="width:46.2%"></i></span><b>23.1%</b></div>
+</div>
+
+<h4 class="sub">Profit by channel</h4>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Channel</th><th class="num">Net sales</th><th class="num">Platform fees</th><th class="num">Fulfillment and shipping</th><th class="num">Ads</th><th class="num">Product cost</th><th class="num">Packaging</th><th class="num">Contribution</th></tr></thead>
+<tbody>
+<tr><td>Amazon FBA</td><td class="num">$18,600</td><td class="num">$2,790</td><td class="num">$3,530</td><td class="num">$2,400</td><td class="num">$5,580</td><td class="num">$0</td><td class="num">$4,300</td></tr>
+<tr><td>Shopify</td><td class="num">$11,400</td><td class="num">$380</td><td class="num">$950</td><td class="num">$1,500</td><td class="num">$3,420</td><td class="num">$210</td><td class="num">$4,940</td></tr>
+<tr><td>Etsy</td><td class="num">$4,200</td><td class="num">$523</td><td class="num">$520</td><td class="num">$510</td><td class="num">$1,050</td><td class="num">$120</td><td class="num">$1,477</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>$34,200</b></td><td class="num">$3,693</td><td class="num">$5,000</td><td class="num">$4,410</td><td class="num">$10,050</td><td class="num">$330</td><td class="num"><b>$10,717</b></td></tr>
+</tbody></table></div>
+
+<h4 class="sub">Profit by product, lowest margin first</h4>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Product</th><th>Channel</th><th class="num">Net sales</th><th class="num">Contribution</th><th class="num">Margin</th></tr></thead>
+<tbody>
+<tr><td>Magnesium sleep spray</td><td>Amazon</td><td class="num">$3,720</td><td class="num">$130</td><td class="num" style="color:var(--amber)">3.5%</td></tr>
+<tr><td>Lavender sleep serum</td><td>Amazon</td><td class="num">$14,880</td><td class="num">$4,170</td><td class="num">28.0%</td></tr>
+<tr><td>Calm tea, 20 bags</td><td>Etsy</td><td class="num">$4,200</td><td class="num">$1,477</td><td class="num">35.2%</td></tr>
+<tr><td>Gift bundle</td><td>Shopify</td><td class="num">$3,800</td><td class="num">$1,380</td><td class="num">36.3%</td></tr>
+<tr><td>Glow face oil</td><td>Shopify</td><td class="num">$7,600</td><td class="num">$3,560</td><td class="num">46.8%</td></tr>
+</tbody></table></div>
+
+<h4 class="sub">This week, look at</h4>
+<ol class="look">
+<li><b>Magnesium sleep spray on Amazon keeps 3.5 cents per dollar.</b> <span>FBA fees and ads eat the rest. A $2 price rise, or selling it mainly on Shopify, adds about $1,000 a quarter.</span></li>
+<li><b>Amazon is your biggest channel and your thinnest margin.</b> <span>Fees and FBA take 34% of Amazon sales, against 12% on Shopify.</span></li>
+<li><b>Etsy Offsite Ads cost $210, 5% of Etsy sales.</b> <span>Check which orders they brought in before the fee comes out again.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
+.price.hl{border-color:var(--green)}
+.price .amt{font-family:"Plus Jakarta Sans",sans-serif;font-size:40px;font-weight:800;margin:8px 0 2px}
+.price .amt small{font-size:16px;color:var(--muted);font-weight:500}
+.price p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.badge{position:absolute;top:-12px;left:22px;background:var(--green);color:#06210f;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.offer{margin-top:24px;background:#0e2a1d;border:1px solid var(--green-dim);border-radius:14px;padding:18px 22px}
+</style>
+<section class="band" id="pricing">
+<div class="wrap">
+<p class="eyebrow">Pricing</p>
+<h2 class="h2">Simple monthly pricing</h2>
+<p class="lead">Every plan includes the dashboard, reports and Ask Posivue, and room for up to 10 people. Start for $9 a month and cancel anytime.</p>
+<div class="prices">
+<div class="price"><h3 style="font-size:20px">Starter</h3><div class="amt">$9<small> / month</small></div><p style="margin:2px 0 0;font-size:14px;color:#9aa7b8">Early rate, then $19 a month once direct connections are live.</p><p>One store per marketplace. A good start for a single seller.</p></div>
+<div class="price hl"><span class="badge">Most sellers</span><h3 style="font-size:20px">Pro</h3><div class="amt">$24<small> / month</small></div><p style="margin:2px 0 0;font-size:14px;color:#9aa7b8">Early rate, then $49 a month once direct connections are live.</p><p>Multiple stores on each marketplace. For sellers with more than one shop.</p></div>
+<div class="price"><h3 style="font-size:20px">Premier</h3><div class="amt">$49<small> / month</small></div><p style="margin:2px 0 0;font-size:14px;color:#9aa7b8">Early rate, then $99 a month once direct connections are live.</p><p>Several businesses under one login. Built for bookkeepers and agencies.</p></div>
+</div>
+<div class="offer"><b>Early rates while Posivue runs on file uploads.</b> <span style="color:#c9d3df">Prices move to $19, $49 and $99 a month once direct connections to Amazon, Etsy and Shopify are live.</span></div>
+<div style="text-align:center;margin-top:48px">
+<h2 class="h2">Find out what you really keep</h2>
+<p class="lead" style="margin:12px auto 24px">See the sample report, or start Posivue for $9 a month. Cancel anytime.</p>
+<a class="btn" href="https://app.posivue.com/" target="_blank" rel="noopener">Start for $9</a> <a class="btn ghost" href="#sample">See a sample report</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top:1px solid #223041;padding:28px 0;color:#7d8a9b;font-size:13px">
+<div class="wrap">© Posivue · <a href="mailto:hello@posivue.com" style="color:#9aa7b8">hello@posivue.com</a><br>Amazon, Shopify and Etsy are trademarks of their respective owners. Posivue is not affiliated with or endorsed by them.</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// Channel tabs
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.panel!==b.dataset.tab});
+  });
+});
+function copyText(t,done){
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true)}catch(e){done(false)}ta.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)}else{fallback()}
+}
+// Cost template copy as CSV
+var ct=document.getElementById('copyTemplate');
+if(ct)ct.addEventListener('click',function(){
+  var rows=[].map.call(document.querySelectorAll('#costTemplate tr'),function(r){return [].map.call(r.children,function(c){var s=c.textContent;return /[,"]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')}).join('\n');
+  copyText(rows,function(ok){document.getElementById('copyNote').textContent=ok?'Copied. Paste it into a spreadsheet.':'Select the table to copy it.'});
+});
+</script>
+<script>
+(function(){
+document.querySelectorAll('form[data-live]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]'),done=f.querySelector('.done');
+    var size=0;[].forEach.call(f.querySelectorAll('input[type=file]'),function(i){if(i.files[0])size+=i.files[0].size});
+    if(size>7.5*1024*1024){done.innerHTML='<strong>Your files are over 8 MB in total.</strong> Send the form without the biggest files, then email those to hello@posivue.com.';done.classList.add('show');done.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch('/',{method:'POST',body:new FormData(f)}).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      f.querySelectorAll('fieldset').forEach(function(x){x.style.display='none'});btn.style.display='none';
+      done.innerHTML='<strong>Thanks, we have your answers and files.</strong> You will hear from us at the email you gave within 3 business days, and we will let you know if anything is missing.';
+      done.classList.add('show');done.scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='Try again';
+      done.innerHTML='<strong>That did not go through.</strong> Please try again, or email your answers and files to hello@posivue.com.';done.classList.add('show');
+    });
+  });
+});
+})();
+</script>
+</body>
+</html>

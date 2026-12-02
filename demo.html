@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+window.onerror = function(msg, src, line, col, err) {
+  var box = document.createElement('div');
+  box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#dc2626;color:white;padding:12px 16px;font:13px monospace;white-space:pre-wrap';
+  box.textContent = 'JS ERROR LINE ' + line + ':' + col + '\n' + msg + '\n' + (err ? err.stack : '');
+  document.body ? document.body.prepend(box) : document.addEventListener('DOMContentLoaded', function(){document.body.prepend(box)});
+  return false;
+};
+</script>
+
+<meta charset="UTF-8"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Posivue — Profit Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060A0F;--panel:#0D1520;--panel2:#111D2C;--panel3:#162234;--green:#1DD98F;--green-dim:rgba(29,217,143,.1);--green-border:rgba(29,217,143,.2);--text:#EEF2F7;--muted:#94A8BE;--dim:#506070;--red:#F05252;--amber:#F59E0B;--blue:#60A5FA;--line:rgba(255,255,255,0.07);--navy:#0A1628;--sw:224px}
+body.light{--bg:#F1F4F8;--panel:#FFFFFF;--panel2:#F4F6FA;--panel3:#EBEEf4;--green:#059669;--green-dim:rgba(5,150,105,.08);--green-border:rgba(5,150,105,.2);--text:#111827;--muted:#4B5563;--dim:#9CA3AF;--red:#DC2626;--amber:#D97706;--blue:#2563EB;--line:rgba(0,0,0,0.08);--navy:#1E293B}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;display:flex;font-size:14px;line-height:1.5;user-select:none}
+
+/* Sidebar */
+.sb{width:var(--sw);flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:20;transition:width .25s;overflow:hidden}
+.sb.col{width:60px}
+.lw{padding:22px 18px 18px;border-bottom:1px solid var(--line);flex-shrink:0}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+.logo em{color:var(--green);font-style:normal}
+.logo-m{color:var(--green);display:none;font-size:22px;font-weight:700}
+.sb.col .logo{display:none}.sb.col .logo-m{display:block}
+.chip{margin-top:12px;padding:8px 10px;background:var(--panel2);border-radius:10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip strong{display:block;color:var(--text);font-size:12px;font-weight:600}
+.sb.col .chip{display:none}
+nav{flex:1;padding:14px 10px;overflow-y:auto}
+.ng{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;padding:8px 8px 4px;white-space:nowrap}
+.sb.col .ng{display:none}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;margin-bottom:2px;white-space:nowrap}
+.ni:hover{background:var(--panel2);color:var(--text)}.ni.active{background:var(--green-dim);color:var(--green)}
+.ni-i{width:20px;text-align:center;font-size:15px;flex-shrink:0}.ni-l{overflow:hidden}
+.sb.col .ni-l{display:none}.sb.col .ni{justify-content:center;padding:10px}
+.sfooter{padding:14px 10px;border-top:1px solid var(--line);flex-shrink:0}
+.plan{background:var(--green-dim);border:1px solid var(--green-border);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600;color:var(--green);white-space:nowrap}
+.sb.col .plan{display:none}
+.cbtn{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--muted);padding:10px 8px;cursor:pointer;font-size:12px;font-family:"DM Sans",sans-serif;border-radius:8px;margin-top:8px;transition:color .15s}
+.sb.col .cbtn{justify-content:center}.cbtn:hover{color:var(--text)}
+.cl{white-space:nowrap}.sb.col .cl{display:none}
+.ca{font-size:14px;transition:transform .25s;flex-shrink:0}.sb.col .ca{transform:rotate(180deg)}
+
+/* Main */
+.main{margin-left:var(--sw);flex:1;height:100vh;overflow-y:auto;display:flex;flex-direction:column;transition:margin-left .25s}
+.main.col{margin-left:60px}
+
+/* Topbar */
+.topbar{padding:14px 28px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.pt{font-size:17px;font-weight:600;letter-spacing:-.03em}.ps{font-size:11px;color:var(--muted);margin-top:2px}
+.tr{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ptabs{display:flex;background:var(--panel2);border-radius:8px;padding:3px;gap:2px}
+.ptab{padding:5px 11px;border-radius:6px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer}
+.ptab.active{background:var(--panel3);color:var(--text)}
+.dtag{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;color:var(--amber)}
+.thbtn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:"DM Sans",sans-serif}
+
+/* Content */
+.content{padding:24px 28px;flex:1}
+
+/* Profit Story */
+.story{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;margin-bottom:24px;background:linear-gradient(135deg,rgba(29,217,143,.06),rgba(29,217,143,.02));border:1px solid var(--green-border);border-radius:14px}
+.story-sp{color:var(--green);font-size:16px;flex-shrink:0;margin-top:2px}
+.story-t{font-size:14px;line-height:1.75;color:var(--muted)}
+.story-t strong{color:var(--text);font-weight:600}
+.story-a{color:var(--green);font-weight:500;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .15s}
+.story-a:hover{border-color:var(--green)}
+
+/* Hero grid */
+.hgrid{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:16px;margin-bottom:20px}
+
+/* Cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card.hero{cursor:pointer;border-color:var(--green-border);background:linear-gradient(135deg,rgba(29,217,143,.06),var(--panel));transition:border-color .2s,transform .15s;position:relative;overflow:hidden}
+.card.hero::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)}
+.card.hero:hover{border-color:rgba(29,217,143,.4);transform:translateY(-1px)}
+.cl2{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.hn{font-size:52px;font-weight:700;letter-spacing:-.05em;color:var(--green);line-height:1;margin-bottom:6px;font-family:"DM Mono",monospace}
+.hf{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.fv{font-family:"DM Mono",monospace}.fs{color:var(--dim)}
+.hch{font-size:12px;color:var(--green);margin-bottom:12px}
+.hcta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--green);border:1px solid var(--green-border);background:var(--green-dim);padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .15s}
+.hcta:hover{background:rgba(29,217,143,.2)}
+.mn{font-size:28px;font-weight:700;letter-spacing:-.04em;color:var(--text);margin-bottom:6px;font-family:"DM Mono",monospace}
+.mc{font-size:12px;color:var(--muted)}.mc.up{color:var(--green)}.mc.dn{color:var(--red)}
+.msub{font-size:11px;color:var(--dim);margin-top:3px}
+
+/* Alert */
+.alert{display:flex;align-items:center;justify-content:space-between;background:rgba(240,82,82,.07);border:1px solid rgba(240,82,82,.2);border-radius:12px;padding:12px 16px;margin-bottom:22px;cursor:pointer;transition:background .15s}
+.alert:hover{background:rgba(240,82,82,.11)}
+.alert-l{display:flex;align-items:center;gap:10px;font-size:13px}
+.alert-dot{width:8px;height:8px;background:var(--red);border-radius:50%;flex-shrink:0}
+.alert-r{font-size:12px;color:var(--muted)}
+
+/* Trend */
+.trend-s{margin-bottom:26px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stitle{font-size:14px;font-weight:600}
+.spark{display:flex;align-items:flex-end;gap:6px;height:48px}
+.sbar{flex:1;background:var(--green);opacity:.4;border-radius:4px 4px 0 0;transition:opacity .2s}
+.sbar:hover{opacity:1}.sbar.cur{opacity:.85}
+.slabs{display:flex;gap:6px;margin-top:6px;font-size:10px;color:var(--dim)}
+.slabs span{flex:1;text-align:center}
+
+/* Layer divider */
+.ldiv{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ldiv span{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;flex-shrink:0}
+.ldiv::before,.ldiv::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Platform cards */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:border-color .2s}
+.pcard:hover{border-color:var(--muted)}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pn{font-size:13px;font-weight:600}
+.ppill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}
+.ppill.sh{background:rgba(149,191,71,.15);color:#95BF47}
+.ppill.am{background:rgba(255,153,0,.12);color:#FF9900}
+.ppill.et{background:rgba(240,96,57,.12);color:#F06039}
+.pp{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px;font-family:"DM Mono",monospace}
+.pm{font-size:12px;color:var(--muted)}
+.pbt{height:4px;background:var(--panel2);border-radius:2px;margin-top:12px;overflow:hidden}
+.pbf{height:100%;border-radius:2px}
+.pd{font-size:11px;color:var(--dim);margin-top:6px}
+
+/* Products simplified */
+.psimp{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px}
+.psh{display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.phitem{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.prow{border-bottom:1px solid var(--line)}.prow:last-child{border-bottom:none}
+.pmain{display:grid;grid-template-columns:2fr 1fr 100px 120px 32px;align-items:center;gap:12px;padding:12px 18px;cursor:pointer}
+.pmain:hover{background:rgba(255,255,255,.02)}
+.pprod{font-size:13px;font-weight:500}
+.pprofit{font-family:"DM Mono",monospace;font-size:13px;text-align:right}
+.pmarg{font-family:"DM Mono",monospace;font-size:13px;text-align:right}
+.pexp{color:var(--dim);text-align:center;font-size:12px;transition:transform .2s}.pexp.o{transform:rotate(180deg)}
+.pdetail{display:none;padding:0 18px 14px;background:var(--panel2)}.pdetail.vis{display:block}
+.pdgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-top:12px}
+.pditem{font-size:11px}.pdlabel{color:var(--dim);margin-bottom:3px}
+.pdval{font-family:"DM Mono",monospace;font-size:12px}
+.pdval.neg{color:var(--red)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.badge.ok{background:rgba(29,217,143,.1);color:var(--green)}
+.badge.w{background:rgba(245,158,11,.1);color:var(--amber)}
+.badge.bad{background:rgba(240,82,82,.1);color:var(--red)}
+
+/* Tooltip */
+.tw{position:relative;display:inline-flex;align-items:center;gap:5px}
+.ti{width:14px;height:14px;border-radius:50%;background:var(--panel2);border:1px solid var(--dim);color:var(--muted);font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:help;flex-shrink:0}
+.tt{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--navy);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--text);font-weight:400;width:230px;line-height:1.6;text-align:left;z-index:200;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.tw:hover .tt{opacity:1}
+
+/* Drawer */
+.dov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.dov.o{opacity:1;pointer-events:all}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:380px;background:var(--panel);border-left:1px solid var(--line);z-index:51;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column}
+.drawer.o{transform:translateX(0)}
+.dh{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dt{font-size:16px;font-weight:600}
+.dc{width:32px;height:32px;border-radius:8px;background:var(--panel2);border:none;color:var(--muted);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.db{padding:24px;flex:1}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cr:last-child{border-bottom:none}
+.crlab{color:var(--muted)}
+.csub{padding:7px 0 7px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px}
+.csl{color:var(--dim)}
+.cv{font-family:"DM Mono",monospace;color:var(--text)}.cv.neg{color:var(--red)}.cv.pos{color:var(--green)}
+.ctot{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;margin-top:8px;border-top:2px solid var(--green);font-size:16px;font-weight:700}
+.ctv{font-family:"DM Mono",monospace;color:var(--green)}
+.da{padding:20px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.dl{padding:10px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:background .15s}
+.dl:hover{background:var(--panel3)}
+
+/* Generic panel */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.panel-h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panel-t{font-size:13px;font-weight:600}
+.panel-a{font-size:12px;color:var(--green);cursor:pointer;font-weight:500}
+.panel-b{padding:18px}
+
+/* Table */
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;padding:0 16px 10px;text-align:left}
+th:last-child{text-align:right;padding-right:18px}th:first-child{padding-left:18px}
+td{padding:11px 16px;font-size:13px;border-top:1px solid var(--line);vertical-align:middle}
+td:first-child{padding-left:18px}td:last-child{text-align:right;padding-right:18px}
+tr:hover td{background:rgba(255,255,255,.018)}
+.mono{font-family:"DM Mono",monospace;font-size:12px}
+.gt{color:var(--green)}.rt{color:var(--red)}.at{color:var(--amber)}.mt{color:var(--muted)}.dt2{color:var(--dim)}
+.sn{font-weight:500}.sid{font-size:11px;color:var(--muted);font-family:"DM Mono",monospace}
+
+/* Settle rows */
+.sr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sr:last-child{border-bottom:none}.srl{color:var(--muted)}.srv{font-family:"DM Mono",monospace}
+.srv.neg{color:var(--red)}.srv.pos{color:var(--green)}
+
+/* Upload */
+.upa{border:1.5px dashed var(--dim);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all .2s}
+.upa:hover{border-color:var(--green);background:var(--green-dim)}
+.upb{margin-top:14px;display:inline-block;background:var(--green-dim);border:1px solid var(--green-border);color:var(--green);padding:8px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+
+/* Connections */
+.cr2{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.cr2:last-child{border-bottom:none}
+.ci{display:flex;align-items:center;gap:10px}
+.cic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.cn{font-size:13px;font-weight:500}.cs{font-size:11px}
+.cs.on{color:var(--green)}.cs.pend{color:var(--amber)}.cs.soon{color:var(--dim)}
+.sdot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+.dg{background:var(--green)}.da2{background:var(--amber)}
+
+/* Ask bar */
+.askb{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:24px}
+.aski{color:var(--green);font-size:16px;flex-shrink:0}
+.askin{flex:1;background:none;border:none;outline:none;font-size:13px;color:var(--text);font-family:"DM Sans",sans-serif}
+.askin::placeholder{color:var(--dim)}
+.askbtn{background:var(--green);color:var(--navy);border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:"DM Sans",sans-serif;flex-shrink:0}
+
+/* Modal */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center}
+.mo.o{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;width:480px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal-t{font-size:18px;font-weight:700;margin-bottom:6px}
+.modal-s{font-size:13px;color:var(--muted);margin-bottom:22px}
+.mc2{float:right;background:var(--panel2);border:none;color:var(--muted);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px}
+.sbox{background:var(--green-dim);border:1px solid var(--green-border);border-radius:12px;padding:20px;text-align:center}
+
+/* Ask modal */
+.ami{width:100%;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:13px;outline:none;font-family:"DM Sans",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip2{padding:6px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--muted);cursor:pointer;transition:all .15s}
+.chip2:hover{border-color:var(--green);color:var(--green)}
+.aresp{margin-top:16px;padding:16px;background:var(--panel2);border-radius:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;display:none}
+.aload{text-align:center;padding:16px;color:var(--muted);font-size:13px;display:none}
+
+/* Platform pill sm */
+.pps{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600}
+.pps.sh{background:rgba(149,191,71,.15);color:#95BF47}
+.pps.am{background:rgba(255,153,0,.12);color:#FF9900}
+.pps.et{background:rgba(240,96,57,.12);color:#F06039}
+
+/* Connect */
+.copt{padding:14px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:border-color .15s;margin-bottom:10px}
+.copt:hover{border-color:var(--green)}
+.coptl{display:flex;align-items:center;gap:12px}
+.coptn{font-size:13px;font-weight:600}.coptd{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Advert */
+.cs2{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.cs2.g{background:rgba(29,217,143,.1);color:var(--green)}
+.cs2.w{background:rgba(245,158,11,.1);color:var(--amber)}
+.cs2.p{background:rgba(240,82,82,.1);color:var(--red)}
+
+/* View panels */
+.vp{display:none}.vp.active{display:block}
+.vt{font-size:18px;font-weight:600;letter-spacing:-.03em;margin-bottom:4px}
+.vs{font-size:12px;color:var(--muted);margin-bottom:24px}
+
+/* Settings */
+.sf{margin-bottom:14px}.sfl{font-size:11px;color:var(--muted);margin-bottom:6px}
+.sfv{padding:10px 14px;background:var(--panel2);border-radius:8px;font-size:13px;border:1px solid var(--line)}
+.stog{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.stog:last-child{border-bottom:none}
+.tin .tn{font-size:13px;font-weight:500}.tin .td{font-size:11px;color:var(--muted);margin-top:2px}
+.tsw{width:40px;height:22px;background:var(--green);border-radius:11px;position:relative;cursor:pointer}
+.tsw.off{background:var(--panel2);border:1px solid var(--line)}
+.tk{width:18px;height:18px;background:white;border-radius:50%;position:absolute;right:2px;top:2px}
+.tsw.off .tk{right:auto;left:2px;background:var(--dim)}
+
+/* Report */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:border-color .2s,transform .15s}
+.rc:hover{border-color:var(--green);transform:translateY(-1px)}
+.ri{font-size:32px;margin-bottom:10px}.rn{font-size:14px;font-weight:600;margin-bottom:6px}
+.rd{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+
+/* Btns */
+.bp{background:var(--green-dim);border:1px solid var(--green-border);color:var(--green);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:"DM Sans",sans-serif}
+.bs{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-family:"DM Sans",sans-serif}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--panel3);border-radius:4px}
+
+/* Breadcrumb back button */
+.breadcrumb{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;
+  margin-bottom:18px;transition:color .15s,border-color .15s}
+.breadcrumb:hover{color:var(--text);border-color:var(--muted)}
+
+/* Mobile-friendly table scroll */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 14px 14px}
+.table-wrap table{min-width:600px}
+
+/* Inline cost editor */
+.cost-inp{background:var(--panel2);border:1px solid var(--green);border-radius:6px;
+  padding:4px 8px;font-size:13px;color:var(--text);font-family:"DM Mono",monospace;
+  width:90px;outline:none}
+.edit-btn{background:none;border:none;cursor:pointer;font-size:13px;color:var(--dim);
+  padding:2px 6px;border-radius:4px;transition:color .15s}
+.edit-btn:hover{color:var(--green)}
+.save-btn{background:var(--green-dim);border:1px solid var(--green-border);
+  color:var(--green);padding:4px 10px;border-radius:6px;font-size:11px;
+  font-weight:600;cursor:pointer;font-family:"DM Sans",sans-serif}
+
+/* Settings tabs */
+.stabs{display:flex;gap:2px;background:var(--panel2);border-radius:10px;
+  padding:3px;margin-bottom:20px}
+.stab{flex:1;padding:8px 4px;text-align:center;border-radius:8px;
+  font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;
+  transition:all .15s}
+.stab.active{background:var(--panel3);color:var(--text)}
+.stab-panel{display:none}.stab-panel.active{display:block}
+
+/* Team table */
+.team-row{display:flex;align-items:center;justify-content:space-between;
+  padding:11px 0;border-bottom:1px solid var(--line)}
+.team-row:last-child{border-bottom:none}
+.team-avatar{width:32px;height:32px;border-radius:50%;
+  background:var(--green-dim);border:1px solid var(--green-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--green);flex-shrink:0}
+.team-info{flex:1;margin-left:10px}
+.team-name{font-size:13px;font-weight:500}
+.team-email{font-size:11px;color:var(--muted)}
+.role-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+.role-owner{background:rgba(29,217,143,.1);color:var(--green)}
+.role-admin{background:rgba(96,165,250,.1);color:var(--blue)}
+.role-viewer{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.role-def{padding:12px 0;border-bottom:1px solid var(--line)}
+.role-def:last-child{border-bottom:none}
+.role-def-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.role-def-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Tip stop propagation helper */
+.tip-stop{pointer-events:auto}
+
+/* Consistent ? tooltip on touch — make icon always visible */
+.ti{opacity:.7}
+.tw:hover .ti,.tw:focus .ti{opacity:1}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Crect width='40' height='40' rx='9' fill='%23080C10'/%3E%3Cg transform='translate(5 5) scale(.75)' stroke='%2300D97E'%3E%3Ccircle cx='20' cy='20' r='17' stroke-width='2.2'/%3E%3Ccircle cx='20' cy='20' r='9' stroke-width='1.6' opacity='.5'/%3E%3Ccircle cx='20' cy='20' r='3.5' fill='%2300D97E'/%3E%3Cg stroke-width='2.6' stroke-linecap='round'%3E%3Cline x1='20' y1='3' x2='20' y2='11'/%3E%3Cline x1='20' y1='29' x2='20' y2='37'/%3E%3Cline x1='3' y1='20' x2='11' y2='20'/%3E%3Cline x1='29' y1='20' x2='37' y2='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"></head>
+<body>
+
+<aside class="sb" id="sb">
+  <div class="lw">
+    <div class="logo" style="display:flex;align-items:center;gap:8px"><svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#00D97E" stroke-width="1.8"/><circle cx="20" cy="20" r="9" stroke="#00D97E" stroke-width="1.2" opacity=".5"/><circle cx="20" cy="20" r="3.5" fill="#00D97E"/><g stroke="#00D97E" stroke-width="2" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="11"/><line x1="20" y1="29" x2="20" y2="37"/><line x1="3" y1="20" x2="11" y2="20"/><line x1="29" y1="20" x2="37" y2="20"/></g></svg><span>Posi<em>vue</em></span></div>
+    <div class="logo-m">P</div>
+    <div class="chip"><strong>Sarah's Handmade Co.</strong>Shopify · Amazon · Etsy</div>
+  </div>
+  <nav>
+    <div class="ng">Overview</div>
+    <div class="ni active" onclick="sv('dashboard',this)"><span class="ni-i">◈</span><span class="ni-l">Dashboard</span></div>
+    <div class="ni" onclick="sv('platform',this)"><span class="ni-i">◐</span><span class="ni-l">Profit by Platform</span></div>
+    <div class="ni" onclick="sv('products',this)"><span class="ni-i">◇</span><span class="ni-l">Products</span></div>
+    <div class="ni" onclick="sv('advertising',this)"><span class="ni-i">▷</span><span class="ni-l">Advertising</span></div>
+    <div class="ng" style="margin-top:12px">Finance</div>
+    <div class="ni" onclick="sv('costs',this)"><span class="ni-i">⬡</span><span class="ni-l">Product Costs</span></div>
+    <div class="ni" onclick="sv('payouts',this)"><span class="ni-i">◫</span><span class="ni-l">Payouts</span></div>
+    <div class="ni" onclick="sv('cashflow',this)"><span class="ni-i">⬤</span><span class="ni-l">Cash Flow</span></div>
+    <div class="ng" style="margin-top:12px">Settings</div>
+    <div class="ni" onclick="sv('connections',this)"><span class="ni-i">⊕</span><span class="ni-l">Connections</span></div>
+    <div class="ni" onclick="sv('reports',this)"><span class="ni-i">◎</span><span class="ni-l">Reports</span></div>
+    <div class="ni" onclick="sv('settings',this)"><span class="ni-i">⊘</span><span class="ni-l">Settings</span></div>
+  </nav>
+  <div class="sfooter">
+    <div class="plan">✓ Pro Plan</div>
+    <button class="cbtn" onclick="tgsb()"><span class="ca">‹</span><span class="cl">Collapse</span></button>
+  </div>
+</aside>
+
+<main class="main" id="mn">
+  <header class="topbar">
+    <div><div class="pt" id="pgTitle">Dashboard</div><div class="ps">Synced today at 9:14 AM · All platforms connected</div></div>
+    <div class="tr">
+      <button class="thbtn" id="thBtn" onclick="tgth()">🌙 Light</button>
+      <div class="ptabs">
+        <div class="ptab">7D</div><div class="ptab active">30D</div><div class="ptab">90D</div><div class="ptab">YTD</div>
+      </div>
+      <div class="dtag">⚡ Demo</div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section id="vw-dashboard" class="vp active content">
+    <div class="askb">
+      <span class="aski">✦</span>
+      <input class="askin" id="askIn" placeholder="Ask Posivue anything — try 'which products are losing money?'" onkeydown="if(event.key==='Enter')sendAsk()"/>
+      <button class="askbtn" onclick="sendAsk()">Ask →</button>
+    </div>
+
+    <div class="story">
+      <span class="story-sp">✦</span>
+      <p class="story-t">You made <strong>$3,847</strong> in real profit this month from <strong>$14,280</strong> in revenue — a <strong>26.9% overall profit margin</strong>. Shopify was your strongest channel at 32.1%. <span class="story-a" onclick="sv('products',document.querySelectorAll('.ni')[2])">Three Amazon products are losing money</span> after marketplace fees and advertising — review them below.</p>
+    </div>
+
+    <div class="hgrid">
+      <div class="card hero" onclick="openDrawer()">
+        <div class="cl2"><span>Real Profit</span><div class="tw tip-stop" onclick="event.stopPropagation()"><div class="ti">?</div><div class="tt">What you actually kept after all marketplace fees, product costs, advertising, and shipping. Not revenue — real profit.</div></div></div>
+        <div class="hn">$3,847</div>
+        <div class="hf"><span class="fv">$14,280</span><span class="fs">revenue −</span><span class="fv" style="color:var(--red)">$10,433</span><span class="fs">costs</span></div>
+        <div class="hch">↑ 12% vs last month</div>
+        <div class="hcta">📊 See exactly how we calculated this</div>
+      </div>
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>Total Revenue</span><div class="ti">?</div><div class="tt">The total money collected from all your selling platforms this month, before any fees or costs are taken out.</div></div></div>
+        <div class="mn">$14,280</div>
+        <div class="mc up">↑ 8% vs last month</div>
+        <div class="msub">Shopify + Amazon + Etsy</div>
+      </div>
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>Overall Profit Margin</span><div class="ti">?</div><div class="tt">Your real profit as a percentage of total revenue. For every $1 you made in sales, you kept 26.9 cents after all costs.</div></div></div>
+        <div class="mn">26.9%</div>
+        <div class="mc up">↑ 1.2pp vs last month</div>
+        <div class="msub">After all fees, costs & advertising</div>
+      </div>
+    </div>
+
+    <div class="alert" onclick="sv('products',document.querySelectorAll('.ni')[2])">
+      <div class="alert-l"><div class="alert-dot"></div><div><strong style="color:var(--red)">3 products losing money on Amazon</strong> <span style="color:var(--muted)">— Silver Earring Set, Copper Bracelet, Pearl Drop Necklace</span></div></div>
+      <div class="alert-r">View products →</div>
+    </div>
+
+    <div class="trend-s">
+      <div class="sh"><div class="stitle">Real Profit — last 6 months</div></div>
+      <div class="spark">
+        <div class="sbar" style="height:35%" title="Nov: $2,400"></div>
+        <div class="sbar" style="height:52%" title="Dec: $3,600"></div>
+        <div class="sbar" style="height:44%" title="Jan: $3,050"></div>
+        <div class="sbar" style="height:60%" title="Feb: $4,150"></div>
+        <div class="sbar" style="height:74%" title="Mar: $5,100"></div>
+        <div class="sbar cur" style="height:100%" title="Apr: $3,847"></div>
+      </div>
+      <div class="slabs"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
+    </div>
+
+    <div class="ldiv"><span>Why? — Profit by platform</span></div>
+    <div class="pgrid">
+      <div class="pcard" onclick="sv('platform',document.querySelectorAll('.ni')[1])">
+        <div class="ph"><div class="pn">🛍 Shopify</div><div class="ppill sh">32.1% margin</div></div>
+        <div class="pp" style="color:var(--green)">$2,184</div>
+        <div class="pm">real profit · $6,800 revenue</div>
+        <div class="pbt"><div class="pbf" style="width:100%;background:var(--green)"></div></div>
+        <div class="pd">Best performing channel · no advertising needed</div>
+      </div>
+      <div class="pcard" onclick="sv('platform',document.querySelectorAll('.ni')[1])">
+        <div class="ph"><div class="pn">🧶 Etsy</div><div class="ppill et">23.8% margin</div></div>
+        <div class="pp" style="color:var(--blue)">$571</div>
+        <div class="pm">real profit · $2,400 revenue</div>
+        <div class="pbt"><div class="pbf" style="width:54%;background:var(--blue)"></div></div>
+        <div class="pd">Solid margin · no advertising costs</div>
+      </div>
+      <div class="pcard" onclick="sv('platform',document.querySelectorAll('.ni')[1])">
+        <div class="ph"><div class="pn">📦 Amazon</div><div class="ppill am">18.4% margin</div></div>
+        <div class="pp" style="color:var(--amber)">$1,092</div>
+        <div class="pm">real profit · $5,940 revenue</div>
+        <div class="pbt"><div class="pbf" style="width:37%;background:var(--amber)"></div></div>
+        <div class="pd">Marketplace fees + advertising reduce margin</div>
+      </div>
+    </div>
+
+    <div class="ldiv"><span>Products — real profit at a glance</span></div>
+    <div class="psimp">
+      <div class="psh">
+        <div class="phitem" style="flex:2">Product</div>
+        <div class="phitem" style="width:100px;text-align:right">Real Profit</div>
+        <div class="phitem" style="width:100px;text-align:right">Margin</div>
+        <div class="phitem" style="width:120px">Status</div>
+        <div style="width:32px"></div>
+      </div>
+      <div class="prow">
+        <div class="pmain" onclick="tr('d0','a0')">
+          <div><div class="pprod">Gold Hoop Earrings</div><div class="sid">SKU-0041 · <span style="color:#95BF47">Shopify</span></div></div>
+          <div class="pprofit gt" style="text-align:right">$1,233</div>
+          <div class="pmarg gt" style="text-align:right">67%</div>
+          <div><span class="badge ok">✓ Healthy</span></div>
+          <div class="pexp" id="a0">▾</div>
+        </div>
+        <div class="pdetail" id="d0">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$1,840</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$460</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$147</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval dt2">—</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval gt">$1,233</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow">
+        <div class="pmain" onclick="tr('d1','a1')">
+          <div><div class="pprod">Leather Wrap Bracelet</div><div class="sid">SKU-0028 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit gt" style="text-align:right">$795</div>
+          <div class="pmarg gt" style="text-align:right">36%</div>
+          <div><span class="badge ok">✓ Healthy</span></div>
+          <div class="pexp" id="a1">▾</div>
+        </div>
+        <div class="pdetail" id="d1">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$2,210</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$663</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$442</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$310</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval gt">$795</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow">
+        <div class="pmain" onclick="tr('d2','a2')">
+          <div><div class="pprod">Beaded Friendship Set</div><div class="sid">SKU-0019 · <span style="color:#F06039">Etsy</span></div></div>
+          <div class="pprofit gt" style="text-align:right">$568</div>
+          <div class="pmarg gt" style="text-align:right">59%</div>
+          <div><span class="badge ok">✓ Healthy</span></div>
+          <div class="pexp" id="a2">▾</div>
+        </div>
+        <div class="pdetail" id="d2">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$960</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$288</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$104</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval dt2">—</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval gt">$568</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow">
+        <div class="pmain" onclick="tr('d3','a3')">
+          <div><div class="pprod">Silver Earring Set</div><div class="sid">SKU-0033 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit rt" style="text-align:right">-$100</div>
+          <div class="pmarg rt" style="text-align:right">-7%</div>
+          <div><span class="badge bad">⚠ Losing</span></div>
+          <div class="pexp" id="a3">▾</div>
+        </div>
+        <div class="pdetail" id="d3">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$1,440</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$720</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$432</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$388</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval rt">-$100</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow">
+        <div class="pmain" onclick="tr('d4','a4')">
+          <div><div class="pprod">Copper Bracelet</div><div class="sid">SKU-0055 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit rt" style="text-align:right">-$44</div>
+          <div class="pmarg rt" style="text-align:right">-5%</div>
+          <div><span class="badge bad">⚠ Losing</span></div>
+          <div class="pexp" id="a4">▾</div>
+        </div>
+        <div class="pdetail" id="d4">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$880</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$440</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$264</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$220</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval rt">-$44</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow">
+        <div class="pmain" onclick="tr('d5','a5')">
+          <div><div class="pprod">Crystal Pendant</div><div class="sid">SKU-0062 · <span style="color:#95BF47">Shopify</span></div></div>
+          <div class="pprofit at" style="text-align:right">$694</div>
+          <div class="pmarg at" style="text-align:right">62%</div>
+          <div><span class="badge w">↗ Watch</span></div>
+          <div class="pexp" id="a5">▾</div>
+        </div>
+        <div class="pdetail" id="d5">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$1,120</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$336</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$90</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval dt2">—</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval at">$694</div></div>
+          </div>
+        </div>
+      </div>    </div>
+  </section>
+
+  <!-- PROFIT BY PLATFORM -->
+  <section id="vw-platform" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Profit by Platform</div><div class="vs">April 2026 — Real profit after marketplace fees, product costs, and advertising</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+      <div class="card"><div class="cl2">Shopify Real Profit</div><div class="mn gt">$2,184</div><div class="mc up">32.1% margin · best channel</div></div>
+      <div class="card"><div class="cl2">Etsy Real Profit</div><div class="mn" style="color:var(--blue)">$571</div><div class="mc" style="color:var(--blue)">23.8% margin</div></div>
+      <div class="card"><div class="cl2">Amazon Real Profit</div><div class="mn at">$1,092</div><div class="mc dn">18.4% margin · 3 products losing money</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><div class="panel-t">Full Breakdown</div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Platform</th><th>Revenue</th><th>Marketplace Fees</th><th>Product Costs</th><th>Advertising</th><th>Shipping</th><th>Real Profit</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pps sh">Shopify</span></td><td class="mono">$6,800</td><td class="mono rt">-$290</td><td class="mono rt">-$2,040</td><td class="mono dt2">—</td><td class="mono rt">-$614</td><td class="mono gt">$2,184</td><td class="mono gt">32.1%</td></tr>
+          <tr><td><span class="pps et">Etsy</span></td><td class="mono">$2,400</td><td class="mono rt">-$228</td><td class="mono rt">-$720</td><td class="mono dt2">—</td><td class="mono rt">-$320</td><td class="mono" style="color:var(--blue)">$571</td><td class="mono" style="color:var(--blue)">23.8%</td></tr>
+          <tr><td><span class="pps am">Amazon</span></td><td class="mono">$5,940</td><td class="mono rt">-$1,188</td><td class="mono rt">-$2,178</td><td class="mono rt">-$1,104</td><td class="mono rt">-$378</td><td class="mono at">$1,092</td><td class="mono at">18.4%</td></tr>
+          <tr style="border-top:2px solid var(--line)"><td style="font-weight:600">Total</td><td class="mono" style="font-weight:600">$14,280</td><td class="mono rt" style="font-weight:600">-$1,706</td><td class="mono rt" style="font-weight:600">-$4,938</td><td class="mono rt" style="font-weight:600">-$1,104</td><td class="mono rt" style="font-weight:600">-$934</td><td class="mono gt" style="font-weight:700">$3,847</td><td class="mono gt" style="font-weight:700">26.9%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="vw-products" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Products</div><div class="vs">24 products · Click any row to see the full cost breakdown</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+      <div class="card"><div class="cl2">Most Profitable</div><div style="font-size:15px;font-weight:600;margin-top:8px">Gold Hoop Earrings</div><div class="mc up" style="margin-top:4px">67% margin · $1,233 profit</div></div>
+      <div class="card"><div class="cl2">Losing Money</div><div class="mn rt" style="margin-top:4px">3</div><div class="mc dn" style="margin-top:4px">Amazon products — pause ads now</div></div>
+      <div class="card"><div class="cl2">Missing Product Costs</div><div class="mn at" style="margin-top:4px">6</div><div class="mc at" style="margin-top:4px">Add costs for accurate margins</div></div>
+    </div>
+    <div class="psimp">
+      <div class="psh">
+        <div class="phitem" style="flex:2">Product</div>
+        <div class="phitem" style="width:100px;text-align:right">Real Profit</div>
+        <div class="phitem" style="width:100px;text-align:right">Margin</div>
+        <div class="phitem" style="width:120px">Status</div>
+        <div style="width:32px"></div>
+      </div>
+      <div class="prow" style="">
+        <div class="pmain" onclick="tr('pd0','pa0')">
+          <div><div class="pprod">Gold Hoop Earrings</div><div class="sid">SKU-0041 · <span style="color:#95BF47">Shopify</span></div></div>
+          <div class="pprofit gt" style="text-align:right">$1,233</div>
+          <div class="pmarg gt" style="text-align:right">67%</div>
+          <div><span class="badge ok">✓ Healthy</span></div>
+          <div class="pexp" id="pa0">▾</div>
+        </div>
+        <div class="pdetail" id="pd0">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$1,840</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$460</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$147</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval dt2">—</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval gt">$1,233</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow" style="">
+        <div class="pmain" onclick="tr('pd1','pa1')">
+          <div><div class="pprod">Leather Wrap Bracelet</div><div class="sid">SKU-0028 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit gt" style="text-align:right">$795</div>
+          <div class="pmarg gt" style="text-align:right">36%</div>
+          <div><span class="badge ok">✓ Healthy</span></div>
+          <div class="pexp" id="pa1">▾</div>
+        </div>
+        <div class="pdetail" id="pd1">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$2,210</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$663</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$442</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$310</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval gt">$795</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow" style="">
+        <div class="pmain" onclick="tr('pd2','pa2')">
+          <div><div class="pprod">Beaded Friendship Set</div><div class="sid">SKU-0019 · <span style="color:#F06039">Etsy</span></div></div>
+          <div class="pprofit gt" style="text-align:right">$568</div>
+          <div class="pmarg gt" style="text-align:right">59%</div>
+          <div><span class="badge ok">✓ Healthy</span></div>
+          <div class="pexp" id="pa2">▾</div>
+        </div>
+        <div class="pdetail" id="pd2">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$960</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$288</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$104</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval dt2">—</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval gt">$568</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow" style="">
+        <div class="pmain" onclick="tr('pd3','pa3')">
+          <div><div class="pprod">Crystal Pendant</div><div class="sid">SKU-0062 · <span style="color:#95BF47">Shopify</span></div></div>
+          <div class="pprofit at" style="text-align:right">$694</div>
+          <div class="pmarg at" style="text-align:right">62%</div>
+          <div><span class="badge w">↗ Watch</span></div>
+          <div class="pexp" id="pa3">▾</div>
+        </div>
+        <div class="pdetail" id="pd3">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$1,120</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$336</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$90</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval dt2">—</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval at">$694</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow" style="background:rgba(240,82,82,.03)">
+        <div class="pmain" onclick="tr('pd4','pa4')">
+          <div><div class="pprod">Silver Earring Set</div><div class="sid">SKU-0033 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit rt" style="text-align:right">-$100</div>
+          <div class="pmarg rt" style="text-align:right">-7%</div>
+          <div><span class="badge bad">⚠ Losing</span></div>
+          <div class="pexp" id="pa4">▾</div>
+        </div>
+        <div class="pdetail" id="pd4">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$1,440</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$720</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$432</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$388</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval rt">-$100</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow" style="background:rgba(240,82,82,.03)">
+        <div class="pmain" onclick="tr('pd5','pa5')">
+          <div><div class="pprod">Copper Bracelet</div><div class="sid">SKU-0055 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit rt" style="text-align:right">-$44</div>
+          <div class="pmarg rt" style="text-align:right">-5%</div>
+          <div><span class="badge bad">⚠ Losing</span></div>
+          <div class="pexp" id="pa5">▾</div>
+        </div>
+        <div class="pdetail" id="pd5">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$880</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$440</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$264</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$220</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval rt">-$44</div></div>
+          </div>
+        </div>
+      </div>      <div class="prow" style="background:rgba(240,82,82,.03)">
+        <div class="pmain" onclick="tr('pd6','pa6')">
+          <div><div class="pprod">Pearl Drop Necklace</div><div class="sid">SKU-0044 · <span style="color:#FF9900">Amazon</span></div></div>
+          <div class="pprofit rt" style="text-align:right">-$38</div>
+          <div class="pmarg rt" style="text-align:right">-5%</div>
+          <div><span class="badge bad">⚠ Losing</span></div>
+          <div class="pexp" id="pa6">▾</div>
+        </div>
+        <div class="pdetail" id="pd6">
+          <div class="pdgrid">
+            <div class="pditem"><div class="pdlabel">Revenue</div><div class="pdval">$760</div></div>
+            <div class="pditem"><div class="pdlabel">Product Costs</div><div class="pdval neg">-$380</div></div>
+            <div class="pditem"><div class="pdlabel">Marketplace Fees</div><div class="pdval neg">-$228</div></div>
+            <div class="pditem"><div class="pdlabel">Advertising</div><div class="pdval ">-$190</div></div>
+            <div class="pditem"><div class="pdlabel">Real Profit</div><div class="pdval rt">-$38</div></div>
+          </div>
+        </div>
+      </div>    </div>
+  </section>
+
+  <!-- ADVERTISING -->
+  <section id="vw-advertising" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Advertising</div><div class="vs">Amazon campaigns · April 2026</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+      <div class="card"><div class="cl2"><div class="tw">Ad Cost Ratio<div class="ti">?</div><div class="tt">Your ad spend divided by revenue those ads generated. Lower is better. Your breakeven is around 24%.</div></div></div><div class="mn gt">18%</div><div class="msub">Breakeven ~24% — healthy</div></div>
+      <div class="card"><div class="cl2"><div class="tw">Total Ad Cost Ratio<div class="ti">?</div><div class="tt">Total ad spend divided by ALL your revenue — shows the true cost of advertising on your whole business.</div></div></div><div class="mn at">14.2%</div><div class="msub">Ads as % of all revenue</div></div>
+      <div class="card"><div class="cl2"><div class="tw"><span>Total Ad Spend</span><div class="ti">?</div><div class="tt">The total amount you spent on advertising across all your Amazon campaigns this month. This is money paid to Amazon to show your products to more shoppers.</div></div></div><div class="mn rt">$1,104</div><div class="msub">This month</div></div>
+      <div class="card"><div class="cl2"><div class="tw"><span>Revenue from Ads</span><div class="ti">?</div><div class="tt">The total revenue from orders where a customer clicked one of your ads before buying. Amazon attributes these sales to your advertising campaigns.</div></div></div><div class="mn">$6,133</div><div class="msub">Ad-attributed revenue</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><div class="panel-t">Campaign Performance</div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Campaign</th><th>Type</th><th>Spent</th><th>Revenue</th><th>Ad Cost Ratio</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><div class="sn">Jewellery — Broad Match</div></td><td class="mt">Sponsored Products</td><td class="mono rt">-$312</td><td class="mono">$2,080</td><td class="mono gt">15%</td><td><span class="cs2 g">✓ Good</span></td></tr>
+          <tr><td><div class="sn">Branded Keywords</div></td><td class="mt">Sponsored Products</td><td class="mono rt">-$188</td><td class="mono">$1,410</td><td class="mono gt">13%</td><td><span class="cs2 g">✓ Excellent</span></td></tr>
+          <tr><td><div class="sn">Competitor Targeting</div></td><td class="mt">Sponsored Products</td><td class="mono rt">-$244</td><td class="mono">$976</td><td class="mono at">25%</td><td><span class="cs2 w">↗ Watch</span></td></tr>
+          <tr><td><div class="sn">Silver Earrings — Exact</div></td><td class="mt">Sponsored Products</td><td class="mono rt">-$198</td><td class="mono">$594</td><td class="mono rt">33%</td><td><span class="cs2 p">⚠ Pause now</span></td></tr>
+          <tr><td><div class="sn">Brand Awareness</div></td><td class="mt">Sponsored Brands</td><td class="mono rt">-$162</td><td class="mono">$1,073</td><td class="mono gt">15%</td><td><span class="cs2 g">✓ Good</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div style="padding:12px 18px;background:rgba(240,82,82,.06);border:1px solid rgba(240,82,82,.15);border-radius:12px;font-size:13px;color:var(--muted)">⚠ <strong style="color:var(--red)">Silver Earrings — Exact</strong> has a 33% Ad Cost Ratio and the product is already losing money. Pausing saves $198/month immediately.</div>
+  </section>
+
+  <!-- PRODUCT COSTS -->
+  <section id="vw-costs" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Product Costs</div><div class="vs">What you paid your supplier — used to calculate real profit on every product</div>
+    <div class="panel" style="margin-bottom:20px">
+      <div class="panel-h"><div class="panel-t">Upload Product Costs</div><div class="panel-a" onclick="dlTpl()">Download template →</div></div>
+      <div class="panel-b">
+        <div style="margin-bottom:14px;font-size:13px;color:var(--muted)">Costs loaded for <span style="color:var(--green);font-weight:600">18 of 24 products</span>. The remaining 6 show as unknown margin.</div>
+        <div class="upa" onclick="showMo('moUpload')"><div style="font-size:28px;margin-bottom:10px;opacity:.6">📄</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">Upload costs CSV</div><div style="font-size:12px;color:var(--muted)">SKU, Product Name, Platform, Unit Cost</div><div class="upb">Browse files →</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h">
+        <div class="panel-t">Current Product Costs</div>
+        <div style="font-size:11px;color:var(--muted)">Click ✏ to update any cost</div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>SKU</th><th>Product</th><th>Platform</th><th>Unit Cost — what you pay your supplier per item</th><th>Units Sold</th><th>Total Cost this month</th><th></th></tr></thead>
+        <tbody>
+          <tr id="cr-SHO001"><td class="mono mt">SHO-001</td><td>Blue Linen Tote</td><td><span class="pps sh">Shopify</span></td><td class="mono" id="cv-SHO001">$12.50</td><td>48</td><td class="mono rt">-$600</td><td><button class="edit-btn" onclick="editCost('SHO001')">✏</button></td></tr>
+          <tr id="cr-ETY001"><td class="mono mt">ETY-001</td><td>Hand-Poured Soy Candle</td><td><span class="pps et">Etsy</span></td><td class="mono" id="cv-ETY001">$4.20</td><td>112</td><td class="mono rt">-$470</td><td><button class="edit-btn" onclick="editCost('ETY001')">✏</button></td></tr>
+          <tr id="cr-AMZ001"><td class="mono mt">AMZ-001</td><td>Silicone Kitchen Set</td><td><span class="pps am">Amazon</span></td><td class="mono" id="cv-AMZ001">$9.30</td><td>89</td><td class="mono rt">-$828</td><td><button class="edit-btn" onclick="editCost('AMZ001')">✏</button></td></tr>
+          <tr id="cr-AMZ002"><td class="mono mt">AMZ-002</td><td>Bamboo Cutting Board</td><td><span class="pps am">Amazon</span></td><td class="mono" id="cv-AMZ002">$11.00</td><td>64</td><td class="mono rt">-$704</td><td><button class="edit-btn" onclick="editCost('AMZ002')">✏</button></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- PAYOUTS -->
+  <section id="vw-payouts" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Payouts</div><div class="vs">Money each platform transferred to your bank — Amazon every 14 days, Shopify every 3 business days, Etsy weekly</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="panel"><div class="panel-h"><div class="panel-t">Amazon — Apr 1–14, 2026</div><div style="font-size:11px;color:var(--green);font-weight:600">Settled</div></div><div class="panel-b"><div class="sr"><span class="srl">Gross sales</span><span class="srv">$10,330</span></div><div class="sr"><span class="srl">Marketplace referral fees</span><span class="srv neg">-$1,550</span></div><div class="sr"><span class="srl">FBA fulfillment fees</span><span class="srv neg">-$1,980</span></div><div class="sr"><span class="srl">Advertising</span><span class="srv neg">-$1,238</span></div><div class="sr"><span class="srl">Refunds</span><span class="srv neg">-$100</span></div><div class="sr" style="border-top:1px solid var(--green);margin-top:6px"><span style="font-weight:600">Payout to bank</span><span class="srv pos" style="font-weight:700">+$5,314</span></div></div></div>
+      <div class="panel"><div class="panel-h"><div class="panel-t">Shopify — Apr 14–17, 2026</div><div style="font-size:11px;color:var(--green);font-weight:600">Settled</div></div><div class="panel-b"><div class="sr"><span class="srl">Gross sales</span><span class="srv">$6,800</span></div><div class="sr"><span class="srl">Shopify subscription</span><span class="srv neg">-$79</span></div><div class="sr"><span class="srl">Payment processing</span><span class="srv neg">-$177</span></div><div class="sr"><span class="srl">Transaction fees</span><span class="srv neg">-$34</span></div><div class="sr"><span class="srl">Refunds</span><span class="srv neg">-$272</span></div><div class="sr" style="border-top:1px solid var(--green);margin-top:6px"><span style="font-weight:600">Payout to bank</span><span class="srv pos" style="font-weight:700">+$6,238</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- CASH FLOW -->
+  <section id="vw-cashflow" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Cash Flow</div>
+    <div class="vs">See how much money you actually made — and received — over time</div>
+
+    <div class="ldiv"><span>This month — April 2026</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px">
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>Real Profit This Month</span><div class="ti">?</div><div class="tt">What you actually kept in April after all platform fees, product costs, advertising, and shipping were deducted from your revenue.</div></div></div>
+        <div class="mn gt">$3,847</div><div class="msub">After all fees &amp; costs</div>
+      </div>
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>Revenue This Month</span><div class="ti">?</div><div class="tt">Total sales collected across Shopify, Amazon, and Etsy in April — before any deductions.</div></div></div>
+        <div class="mn">$14,280</div><div class="msub">Gross sales, all platforms</div>
+      </div>
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>Profit Margin This Month</span><div class="ti">?</div><div class="tt">Of every $1 you earned in April, you kept 26.9 cents after all costs. The rest went to platform fees, your supplier, advertising, and shipping.</div></div></div>
+        <div class="mn gt">26.9%</div><div class="msub">Of every $1 earned, you kept 27¢</div>
+      </div>
+    </div>
+
+    <div class="ldiv"><span>Last 6 months — November 2025 to April 2026</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>6-Month Total Revenue</span><div class="ti">?</div><div class="tt">Everything you earned across all your platforms in the last 6 months, before any deductions.</div></div></div>
+        <div class="mn">$172,000</div><div class="msub">All platforms, Nov 2025–Apr 2026</div>
+      </div>
+      <div class="card">
+        <div class="cl2"><div class="tw"><span>6-Month Real Profit</span><div class="ti">?</div><div class="tt">The total amount you actually kept after all fees, costs, advertising, and shipping across the last 6 months.</div></div></div>
+        <div class="mn gt">$49,120</div><div class="msub">After all fees &amp; costs, Nov 2025–Apr 2026</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><div class="panel-t">Month by Month</div>
+        <div style="font-size:11px;color:var(--muted)">Hover the ? on each column to understand what it means</div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>Month</th>
+          <th><div class="tw" style="display:inline-flex"><span>Revenue</span><div class="ti" style="margin-left:4px">?</div><div class="tt" style="left:0;transform:none">Total sales collected that month across all your platforms, before any fees or costs.</div></div></th>
+          <th><div class="tw" style="display:inline-flex"><span>All Costs</span><div class="ti" style="margin-left:4px">?</div><div class="tt" style="left:0;transform:none">Everything deducted from your revenue that month — platform fees, product costs, advertising, and shipping combined.</div></div></th>
+          <th><div class="tw" style="display:inline-flex"><span>Real Profit</span><div class="ti" style="margin-left:4px">?</div><div class="tt" style="left:0;transform:none">What you actually kept that month. Revenue minus all costs.</div></div></th>
+          <th><div class="tw" style="display:inline-flex"><span>Profit Margin</span><div class="ti" style="margin-left:4px">?</div><div class="tt" style="left:0;transform:none">Real profit as a percentage of revenue. Higher is better. 30%+ is a healthy ecommerce margin.</div></div></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>November 2025</td><td class="mono">$28,000</td><td class="mono rt">-$19,000</td><td class="mono gt">+$9,000</td><td class="mono gt">32.1%</td></tr>
+          <tr><td>December 2025</td><td class="mono">$34,000</td><td class="mono rt">-$22,000</td><td class="mono gt">+$12,000</td><td class="mono gt">35.3%</td></tr>
+          <tr><td>January 2026</td><td class="mono">$29,000</td><td class="mono rt">-$20,000</td><td class="mono gt">+$9,000</td><td class="mono gt">31.0%</td></tr>
+          <tr><td>February 2026</td><td class="mono">$31,000</td><td class="mono rt">-$21,500</td><td class="mono gt">+$9,500</td><td class="mono gt">30.6%</td></tr>
+          <tr><td>March 2026</td><td class="mono">$37,000</td><td class="mono rt">-$23,000</td><td class="mono gt">+$14,000</td><td class="mono gt">37.8%</td></tr>
+          <tr style="font-weight:600;background:var(--green-dim)"><td>April 2026 ← this month</td><td class="mono">$14,280</td><td class="mono rt">-$10,433</td><td class="mono gt">+$3,847</td><td class="mono gt">26.9%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- CONNECTIONS -->
+  <section id="vw-connections" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Connections</div><div class="vs">Your connected selling platforms — Posivue uses OAuth, no passwords stored</div>
+    <div class="panel" style="max-width:620px">
+      <div class="panel-h"><div class="panel-t">Connected Platforms</div><div class="panel-a" onclick="showMo('moConnect')">Add platform →</div></div>
+      <div class="panel-b">
+        <div class="cr2"><div class="ci"><div class="cic" style="background:rgba(149,191,71,.1)">🛍</div><div><div class="cn">Shopify</div><div class="cs on"><span class="sdot dg"></span>Connected · synced 9 min ago</div></div></div></div>
+        <div class="cr2"><div class="ci"><div class="cic" style="background:rgba(255,153,0,.1)">📦</div><div><div class="cn">Amazon</div><div class="cs on"><span class="sdot dg"></span>Connected · synced 22 min ago</div></div></div></div>
+        <div class="cr2"><div class="ci"><div class="cic" style="background:rgba(240,96,57,.1)">🧶</div><div><div class="cn">Etsy</div><div class="cs on"><span class="sdot dg"></span>Connected · synced 1 hr ago</div></div></div></div>
+        <div class="cr2"><div class="ci"><div class="cic" style="background:rgba(74,158,255,.1)">🏦</div><div><div class="cn">Bank Account (Plaid)</div><div class="cs pend"><span class="sdot da2"></span>Not connected</div></div></div><div class="panel-a" onclick="showMo('moConnect')">Connect →</div></div>
+        <div class="cr2"><div class="ci"><div class="cic" style="background:rgba(255,255,255,.04)">📊</div><div><div class="cn">Google Ads</div><div class="cs soon">Coming in Phase 2</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="vw-reports" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Reports</div><div class="vs">Download your data — CSV export, basic PDF via print</div>
+    <div class="rgrid">
+      <div class="rc" onclick="dlTpl()"><div class="ri">📊</div><div class="rn">Profit & Loss</div><div class="rd">Monthly profit after all fees, product costs, advertising, and shipping — exactly what your accountant needs</div><div class="upb">Download CSV →</div></div>
+      <div class="rc" onclick="dlTpl()"><div class="ri">🏪</div><div class="rn">Platform Comparison</div><div class="rd">Shopify vs Amazon vs Etsy side by side — the single-page snapshot to share with a partner or investor</div><div class="upb">Download CSV →</div></div>
+      <div class="rc" onclick="dlTpl()"><div class="ri">📦</div><div class="rn">Product Profitability</div><div class="rd">Every product ranked by real profit margin — know exactly what to keep, cut, or reprice</div><div class="upb">Download CSV →</div></div>
+      <div class="rc" style="opacity:.55" onclick="dlTpl()"><div class="ri">💰</div><div class="rn">Product Costs Report</div><div class="rd">Full list of supplier costs, units sold, and total cost of goods by platform</div><div class="upb" style="opacity:.5">Phase 1 →</div></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="vw-settings" class="vp content">
+    <div class="breadcrumb" onclick="sv('dashboard',document.querySelector('.ni'))">← Back to Dashboard</div>
+    <div class="vt">Settings</div>
+    <div class="vs">Manage your account, plan, team, and notification preferences</div>
+
+    <div class="stabs">
+      <div class="stab active" onclick="showStab('profile',this)">Profile</div>
+      <div class="stab" onclick="showStab('plan',this)">Plan &amp; Billing</div>
+      <div class="stab" onclick="showStab('notifs',this)">Notifications</div>
+      <div class="stab" onclick="showStab('team',this)">Team</div>
+    </div>
+
+    <!-- Profile tab -->
+    <div class="stab-panel active" id="stab-profile">
+      <div class="panel">
+        <div class="panel-h"><div class="panel-t">Business Profile</div></div>
+        <div class="panel-b">
+          <div class="sf"><div class="sfl">Business name</div><div class="sfv">Sarah's Handmade Co.</div></div>
+          <div class="sf"><div class="sfl">Email address</div><div class="sfv">sarah@sarahshandmade.com</div></div>
+          <div class="sf"><div class="sfl">Home currency</div><div class="sfv">USD — US Dollar</div></div>
+          <div class="sf"><div class="sfl">Time zone</div><div class="sfv">Eastern Time (ET)</div></div>
+          <button class="bp" style="margin-top:6px">Save changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan tab -->
+    <div class="stab-panel" id="stab-plan">
+      <div class="panel">
+        <div class="panel-h"><div class="panel-t">Current Plan</div></div>
+        <div class="panel-b">
+          <div style="background:var(--green-dim);border:1px solid var(--green-border);border-radius:12px;padding:16px;margin-bottom:16px">
+            <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:4px">ACTIVE PLAN</div>
+            <div style="font-size:22px;font-weight:700;margin-bottom:3px">Pro — $49/month</div>
+            <div style="font-size:12px;color:var(--muted)">Next billing date: May 14, 2026 · Renews automatically</div>
+          </div>
+          <div class="sr"><span class="srl">Platforms connected</span><span>3 of unlimited</span></div>
+          <div class="sr"><span class="srl">Team seats used</span><span>2 of 10</span></div>
+          <div class="sr"><span class="srl">Reports available</span><span>Profit &amp; Loss, Platform Comparison, Product Profitability</span></div>
+          <div style="margin-top:16px;display:flex;gap:10px">
+            <button class="bs">Upgrade to Team ($99/mo)</button>
+            <button class="bs" style="color:var(--red)">Cancel plan</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><div class="panel-t">Plan Comparison</div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Feature</th><th>Starter $19</th><th>Pro $49</th><th>Team $99</th></tr></thead>
+          <tbody>
+            <tr><td>Platforms</td><td class="mono">All 3</td><td class="mono">All 3</td><td class="mono">All 3</td></tr>
+            <tr><td>Stores per platform</td><td class="mono">1</td><td class="mono">Unlimited</td><td class="mono">Unlimited</td></tr>
+            <tr><td>Team seats</td><td class="mono">5</td><td class="mono">10</td><td class="mono">20</td></tr>
+            <tr><td>Reports</td><td class="mono">3 core</td><td class="mono">3 core</td><td class="mono">All 8</td></tr>
+            <tr><td>Ask Posivue AI</td><td class="mono gt">✓</td><td class="mono gt">✓</td><td class="mono gt">✓</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- Notifications tab -->
+    <div class="stab-panel" id="stab-notifs">
+      <div class="panel">
+        <div class="panel-h"><div class="panel-t">Notification Preferences</div></div>
+        <div class="panel-b">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Posivue monitors your data automatically. Choose which alerts you want to receive.</div>
+          <div class="stog">
+            <div class="tin">
+              <div class="tn">Products losing money</div>
+              <div class="td">Get alerted immediately when any product's profit margin goes negative — so you can act before losses add up</div>
+            </div>
+            <div class="tsw"><div class="tk"></div></div>
+          </div>
+          <div class="stog">
+            <div class="tin">
+              <div class="tn">Ad Cost Ratio above 24%</div>
+              <div class="td">Your breakeven ad cost ratio is 24%. Get notified when any campaign goes above it so you can pause it before it costs more than it earns</div>
+            </div>
+            <div class="tsw"><div class="tk"></div></div>
+          </div>
+          <div class="stog">
+            <div class="tin">
+              <div class="tn">Weekly profit summary email</div>
+              <div class="td">A plain English email every Monday morning showing last week's revenue, real profit, and any products to watch</div>
+            </div>
+            <div class="tsw"><div class="tk"></div></div>
+          </div>
+          <div class="stog">
+            <div class="tin">
+              <div class="tn">Product cost update reminder</div>
+              <div class="td">If your supplier costs haven't been updated in 90 days, Posivue will remind you — because outdated costs make your profit numbers inaccurate</div>
+            </div>
+            <div class="tsw off"><div class="tk"></div></div>
+          </div>
+          <div class="stog">
+            <div class="tin">
+              <div class="tn">Platform sync failure</div>
+              <div class="td">If Posivue loses connection to one of your platforms and can't pull your latest data, you'll be notified immediately</div>
+            </div>
+            <div class="tsw"><div class="tk"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team tab -->
+    <div class="stab-panel" id="stab-team">
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-h">
+          <div class="panel-t">Team Members</div>
+          <div class="panel-a" onclick="showMo('moInvite')">+ Invite someone</div>
+        </div>
+        <div class="panel-b">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:14px">2 of 10 seats used on your Pro plan</div>
+          <div class="team-row">
+            <div class="team-avatar">SG</div>
+            <div class="team-info">
+              <div class="team-name">Sarah Guglielmo <span style="font-size:11px;color:var(--dim)">(you)</span></div>
+              <div class="team-email">sarah@sarahshandmade.com</div>
+            </div>
+            <span class="role-badge role-owner">Owner</span>
+          </div>
+          <div class="team-row">
+            <div class="team-avatar" style="background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.25);color:var(--blue)">JM</div>
+            <div class="team-info">
+              <div class="team-name">Jamie Miller</div>
+              <div class="team-email">jamie@sarahshandmade.com</div>
+            </div>
+            <span class="role-badge role-admin">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><div class="panel-t">What each role can do</div></div>
+        <div class="panel-b">
+          <div class="role-def">
+            <div class="role-def-name"><span class="role-badge role-owner" style="margin-right:8px">Owner</span></div>
+            <div class="role-def-desc">Full access to everything. Can view all data, edit product costs, manage connections, invite or remove team members, and change the subscription plan. Only one Owner per account.</div>
+          </div>
+          <div class="role-def">
+            <div class="role-def-name"><span class="role-badge role-admin" style="margin-right:8px">Admin</span></div>
+            <div class="role-def-desc">Can view all profit data, edit product costs, manage connections, and download reports. Cannot invite team members or change the subscription plan.</div>
+          </div>
+          <div class="role-def">
+            <div class="role-def-name"><span class="role-badge role-viewer" style="margin-right:8px">Viewer</span></div>
+            <div class="role-def-desc">Read-only access to the dashboard and reports. Cannot edit any data, manage connections, or access billing. Good for accountants or business partners who just need to see the numbers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DRAWER -->
+<div class="dov" id="dov" onclick="closeDr()"></div>
+<aside class="drawer" id="dr">
+  <div class="dh"><div class="dt">How we calculated $3,847</div><button class="dc" onclick="closeDr()">✕</button></div>
+  <div class="db">
+    <div class="cr"><span class="crlab">Gross Revenue</span><span class="cv">$14,280</span></div>
+    <div style="font-size:11px;color:var(--dim);padding:8px 0 4px;letter-spacing:.06em;text-transform:uppercase">Marketplace Fees <span style="float:right;color:var(--red)">-$1,706</span></div>
+    <div class="csub"><span class="csl">Shopify (subscription + processing)</span><span class="cv neg">-$290</span></div>
+    <div class="csub"><span class="csl">Amazon (referral + FBA fees)</span><span class="cv neg">-$1,188</span></div>
+    <div class="csub" style="border-bottom:1px solid var(--line)"><span class="csl">Etsy (transaction + payment + listing)</span><span class="cv neg">-$228</span></div>
+    <div class="cr"><span class="crlab">Product Costs</span><span class="cv neg">-$4,938</span></div>
+    <div class="cr"><span class="crlab">Advertising Costs</span><span class="cv neg">-$1,104</span></div>
+    <div class="cr"><span class="crlab">Shipping</span><span class="cv neg">-$934</span></div>
+    <div class="cr"><span class="crlab">Refunds</span><span class="cv neg">-$372</span></div>
+    <div class="ctot"><span>Real Profit</span><span class="ctv">$3,847</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">All numbers are built from your uploaded orders. Product costs are entered by you in the Product Costs section.</div>
+  </div>
+  <div class="da">
+    <div class="dl" onclick="closeDr();sv('platform',document.querySelectorAll('.ni')[1])">View platform breakdown →</div>
+    <div class="dl" onclick="closeDr();sv('products',document.querySelectorAll('.ni')[2])">View products →</div>
+    <div class="dl" onclick="closeDr();sv('payouts',document.querySelectorAll('.ni')[5])">View payouts →</div>
+  </div>
+</aside>
+
+<!-- MODALS -->
+<div class="mo" id="moUpload">
+  <div class="modal"><button class="mc2" onclick="closeMo('moUpload')">✕ Close</button><div class="modal-t">Upload Product Costs</div><div class="modal-s">CSV format: SKU, Product Name, Platform, Unit Cost</div><div class="sbox"><div style="font-size:34px;margin-bottom:10px">✅</div><div style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:5px">Costs loaded successfully</div><div style="font-size:12px;color:var(--muted)">18 products updated · Profit margins recalculating</div></div></div>
+</div>
+
+<div class="mo" id="moAsk">
+  <div class="modal" style="width:580px;max-width:96vw">
+    <button class="mc2" onclick="closeMo('moAsk')">✕ Close</button>
+    <div class="modal-t">✦ Ask Posivue</div>
+    <div class="modal-s">Ask anything about your profit, products, or platforms</div>
+    <div style="display:flex;gap:10px;margin-bottom:14px">
+      <input class="ami" id="askMoIn" placeholder="e.g. Which products are losing money?" onkeydown="if(event.key==='Enter')sendAskMo()"/>
+      <button class="askbtn" onclick="sendAskMo()">Ask →</button>
+    </div>
+    <div class="chips">
+      <div class="chip2" onclick="qaM('Which products are losing money?')">Which products are losing money?</div>
+      <div class="chip2" onclick="qaM('What does overall profit margin mean?')">What does overall profit margin mean?</div>
+      <div class="chip2" onclick="qaM('Which platform is most profitable?')">Which platform is most profitable?</div>
+      <div class="chip2" onclick="qaM('What is Ad Cost Ratio?')">What is Ad Cost Ratio?</div>
+    </div>
+    <div class="aload" id="aload">✦ Thinking…</div>
+    <div class="aresp" id="aresp"></div>
+  </div>
+</div>
+
+<div class="mo" id="moConnect">
+  <div class="modal" style="width:500px;max-width:96vw">
+    <button class="mc2" onclick="closeMo('moConnect')">✕ Close</button>
+    <div class="modal-t">Add a Platform</div>
+    <div class="modal-s">OAuth connection — no passwords stored</div>
+    <div class="copt" onclick="connMsg(this,'Bank Account')"><div class="coptl"><span style="font-size:20px">🏦</span><div><div class="coptn">Bank Account (Plaid)</div><div class="coptd">Verify payouts and match bank deposits</div></div></div><span style="color:var(--green);font-size:12px;font-weight:600">Connect →</span></div>
+    <div class="copt" onclick="connMsg(this,'eBay')"><div class="coptl"><span style="font-size:20px">🛒</span><div><div class="coptn">eBay</div><div class="coptd">Connect your eBay seller account</div></div></div><span style="color:var(--green);font-size:12px;font-weight:600">Connect →</span></div>
+    <div class="copt" style="opacity:.5;cursor:default"><div class="coptl"><span style="font-size:20px">📊</span><div><div class="coptn">Google Ads</div><div class="coptd">Coming in Phase 2</div></div></div><span style="color:var(--dim);font-size:12px">Soon</span></div>
+  </div>
+</div>
+
+<script>
+/* ═══ View registry ═══════════════════════════════════════════ */
+var VT = {
+  dashboard:'Dashboard', platform:'Profit by Platform',
+  products:'Products', advertising:'Advertising',
+  costs:'Product Costs', payouts:'Payouts',
+  cashflow:'Cash Flow', connections:'Connections',
+  reports:'Reports', settings:'Settings'
+};
+var NAV_KEYS = ['dashboard','platform','products','advertising',
+                'costs','payouts','cashflow','connections','reports','settings'];
+
+/* ═══ View switching with browser-history support ══════════════ */
+var _popping = false;
+
+function sv(v, el) {
+  if (!VT[v]) return;
+  document.querySelectorAll('.vp').forEach(function(p) {
+    p.classList.remove('active');
+  });
+  var t = document.getElementById('vw-' + v);
+  if (t) t.classList.add('active');
+
+  document.querySelectorAll('.ni').forEach(function(x) {
+    x.classList.remove('active');
+  });
+  if (el) {
+    el.classList.add('active');
+  } else {
+    var idx = NAV_KEYS.indexOf(v);
+    var nis = document.querySelectorAll('.ni');
+    if (idx >= 0 && nis[idx]) nis[idx].classList.add('active');
+  }
+
+  var ti = document.getElementById('pgTitle');
+  if (ti) ti.textContent = VT[v] || 'Posivue';
+
+  if (!_popping) {
+    history.pushState({ view: v }, '', '#' + v);
+  }
+}
+
+/* Browser back/forward button support */
+window.addEventListener('popstate', function(e) {
+  _popping = true;
+  var v = (e.state && e.state.view) ? e.state.view : 'dashboard';
+  sv(v, null);
+  _popping = false;
+});
+
+/* Set initial hash */
+if (!location.hash) {
+  history.replaceState({ view: 'dashboard' }, '', '#dashboard');
+}
+
+/* ═══ Sidebar collapse ═════════════════════════════════════════ */
+function tgsb() {
+  var s = document.getElementById('sb');
+  var m = document.getElementById('mn');
+  s.classList.toggle('col');
+  if (m) m.classList.toggle('col');
+  var l = s.querySelector('.cl');
+  if (l) l.textContent = s.classList.contains('col') ? 'Expand' : 'Collapse';
+}
+
+/* ═══ Theme toggle ══════════════════════════════════════════════ */
+function tgth() {
+  var light = document.body.classList.toggle('light');
+  var b = document.getElementById('thBtn');
+  if (b) b.textContent = light ? '\u{1F311} Dark' : '\u{1F319} Light';
+}
+
+/* ═══ Period tabs ═══════════════════════════════════════════════ */
+document.querySelectorAll('.ptab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.ptab').forEach(function(x) {
+      x.classList.remove('active');
+    });
+    tab.classList.add('active');
+  });
+});
+
+/* ═══ Calculation drawer ════════════════════════════════════════ */
+function openDrawer() {
+  document.getElementById('dr').classList.add('o');
+  document.getElementById('dov').classList.add('o');
+}
+function closeDr() {
+  document.getElementById('dr').classList.remove('o');
+  document.getElementById('dov').classList.remove('o');
+}
+
+/* ═══ Product row expand/collapse ═══════════════════════════════ */
+function tr(did, aid) {
+  var d = document.getElementById(did);
+  var a = document.getElementById(aid);
+  if (!d) return;
+  var isOpen = d.classList.contains('vis');
+  d.classList.toggle('vis', !isOpen);
+  if (a) a.classList.toggle('o', !isOpen);
+}
+
+/* ═══ Modals ════════════════════════════════════════════════════ */
+function showMo(id) {
+  var e = document.getElementById(id);
+  if (e) e.classList.add('o');
+}
+function closeMo(id) {
+  var e = document.getElementById(id);
+  if (e) e.classList.remove('o');
+}
+document.addEventListener('click', function(e) {
+  if (e.target && e.target.classList.contains('mo')) {
+    e.target.classList.remove('o');
+  }
+});
+
+/* ═══ Connect confirmation ══════════════════════════════════════ */
+function connMsg(el, n) {
+  var wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;align-items:center;gap:12px';
+  var icon = document.createElement('span');
+  icon.style.fontSize = '20px';
+  icon.textContent = '\u2705';
+  var info = document.createElement('div');
+  var name = document.createElement('div');
+  name.style.cssText = 'font-size:13px;font-weight:600';
+  name.textContent = n;
+  var status = document.createElement('div');
+  status.style.cssText = 'font-size:11px;color:var(--green)';
+  status.textContent = 'Connected successfully';
+  info.appendChild(name);
+  info.appendChild(status);
+  wrap.appendChild(icon);
+  wrap.appendChild(info);
+  el.innerHTML = '';
+  el.appendChild(wrap);
+}
+
+/* ═══ CSV template download ═════════════════════════════════════ */
+function dlTpl() {
+  var rows = [
+    'SKU,Product Name,Platform,Unit Cost',
+    'SKU-0001,Gold Hoop Earrings,Shopify,12.50',
+    'SKU-0002,Leather Wrap Bracelet,Amazon,8.00',
+    'SKU-0003,Beaded Friendship Set,Etsy,4.20'
+  ];
+  var csv = rows.join('\n');
+  var blob = new Blob([csv], { type: 'text/csv' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'posivue_product_costs_template.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+/* ═══ Inline product cost editing ══════════════════════════════ */
+function editCost(id) {
+  var cell = document.getElementById('cv-' + id);
+  if (!cell) return;
+
+  /* Read current value — strip the $ sign */
+  var current = cell.textContent.replace('$', '').trim();
+
+  /* Build the input using DOM methods — avoids all quote-escaping issues */
+  var inp = document.createElement('input');
+  inp.className = 'cost-inp';
+  inp.id = 'ci-' + id;
+  inp.type = 'number';
+  inp.step = '0.01';
+  inp.min = '0';
+  inp.value = current;
+
+  var btn = document.createElement('button');
+  btn.className = 'save-btn';
+  btn.textContent = 'Save';
+  /* Capture id in a closure so each button saves the right row */
+  btn.onclick = (function(rowId) {
+    return function() { saveCost(rowId); };
+  })(id);
+
+  cell.innerHTML = '';
+  cell.appendChild(inp);
+  cell.appendChild(document.createTextNode(' '));
+  cell.appendChild(btn);
+  inp.focus();
+}
+
+function saveCost(id) {
+  var inp = document.getElementById('ci-' + id);
+  var cell = document.getElementById('cv-' + id);
+  if (!inp || !cell) return;
+
+  var val = parseFloat(inp.value);
+  if (isNaN(val) || val < 0) {
+    inp.style.borderColor = 'var(--red)';
+    return;
+  }
+
+  /* Show saved confirmation, then revert to plain text */
+  var formatted = '$' + val.toFixed(2);
+  var tick = document.createElement('span');
+  tick.style.cssText = 'font-size:10px;color:var(--green);font-weight:600;margin-left:6px';
+  tick.textContent = '\u2713 Saved';
+
+  cell.textContent = formatted;
+  cell.appendChild(tick);
+
+  setTimeout(function() {
+    cell.textContent = formatted;
+  }, 2000);
+}
+
+/* ═══ Settings tabs ═════════════════════════════════════════════ */
+function showStab(id, el) {
+  document.querySelectorAll('.stab-panel').forEach(function(p) {
+    p.classList.remove('active');
+  });
+  document.querySelectorAll('.stab').forEach(function(t) {
+    t.classList.remove('active');
+  });
+  var panel = document.getElementById('stab-' + id);
+  if (panel) panel.classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+/* ═══ Invite confirmation ═══════════════════════════════════════ */
+function showInviteSent() {
+  var el = document.getElementById('inviteSent');
+  if (el) el.style.display = 'block';
+}
+
+/* ═══ Ask Posivue — top bar sends to modal ══════════════════════ */
+function sendAsk() {
+  var i = document.getElementById('askIn');
+  if (!i || !i.value.trim()) return;
+  var q = i.value;
+  i.value = '';
+  var mi = document.getElementById('askMoIn');
+  if (mi) mi.value = q;
+  showMo('moAsk');
+  sendAskMo();
+}
+
+function qaM(q) {
+  var mi = document.getElementById('askMoIn');
+  if (mi) mi.value = q;
+  sendAskMo();
+}
+
+function sendAskMo() {
+  var i = document.getElementById('askMoIn');
+  if (!i) return;
+  var q = i.value.trim();
+  if (!q) return;
+  var ld = document.getElementById('aload');
+  var rs = document.getElementById('aresp');
+  if (ld) ld.style.display = 'block';
+  if (rs) rs.style.display = 'none';
+  setTimeout(function() {
+    var answer = ga(q);
+    if (rs) { rs.textContent = answer; rs.style.display = 'block'; }
+    if (ld) ld.style.display = 'none';
+  }, 700);
+}
+
+/* ═══ Ask Posivue answer engine ════════════════════════════════ */
+function ga(q) {
+  var ql = q.toLowerCase();
+
+  if (ql.includes('losing money') || ql.includes('unprofitable') || ql.includes('losing'))
+    return [
+      'Three Amazon products are currently losing money after marketplace fees and advertising:',
+      '',
+      '\u2022 Silver Earring Set \u2014 -7% margin (-$100 net). Marketplace fees take 30% of revenue before advertising is even counted.',
+      '\u2022 Copper Bracelet \u2014 -5% margin (-$44 net).',
+      '\u2022 Pearl Drop Necklace \u2014 -5% margin (-$38 net).',
+      '',
+      'All three have advertising campaigns with Ad Cost Ratios above 30%. Pause those campaigns immediately \u2014 that recovers about $800/month. Then either raise the price or remove these products from Amazon.'
+    ].join('\n');
+
+  if (ql.includes('overall profit margin') || (ql.includes('margin') && (ql.includes('mean') || ql.includes('what'))))
+    return [
+      'Your Overall Profit Margin is 26.9% this month.',
+      '',
+      'In plain English: for every $1 you earned in sales, you kept 26.9 cents after paying platform fees, your supplier, advertising, and shipping.',
+      '',
+      'Calculation: $3,847 real profit \u00f7 $14,280 revenue = 26.9%',
+      '',
+      'Shopify pulls the average up at 32.1%. Amazon pulls it down at 18.4% because fees and advertising are both higher there.'
+    ].join('\n');
+
+  if (ql.includes('most profitable') || ql.includes('best platform') || ql.includes('which platform'))
+    return [
+      'Shopify is your most profitable platform: 32.1% margin, $2,184 real profit from $6,800 revenue.',
+      '',
+      'Etsy is second: 23.8% margin, $571 real profit \u2014 no advertising needed, which helps significantly.',
+      '',
+      'Amazon generates the most revenue ($5,940) but the lowest margin (18.4%, $1,092 real profit) because marketplace fees and advertising are much higher than on Shopify.',
+      '',
+      'If you want to grow profit efficiently, scale your Shopify products first.'
+    ].join('\n');
+
+  if (ql.includes('ad cost ratio') || ql.includes('acos'))
+    return [
+      'Ad Cost Ratio tells you how much you spent on advertising for every dollar those ads brought in.',
+      '',
+      'Your overall Ad Cost Ratio is 18% \u2014 meaning for every $100 your ads generated, you spent $18 on advertising. Your breakeven is around 24%, so 18% is healthy.',
+      '',
+      'By campaign:',
+      '\u2022 Jewellery Broad Match: 15% \u2014 Good',
+      '\u2022 Branded Keywords: 13% \u2014 Excellent',
+      '\u2022 Competitor Targeting: 25% \u2014 Watch closely',
+      '\u2022 Silver Earrings Exact: 33% \u2014 Pause immediately',
+      '\u2022 Brand Awareness: 15% \u2014 Good'
+    ].join('\n');
+
+  if (ql.includes('amazon'))
+    return [
+      'Amazon this month:',
+      '',
+      '\u2022 Revenue: $5,940',
+      '\u2022 Marketplace fees: -$1,188 (20% of revenue)',
+      '\u2022 Product costs: -$2,178',
+      '\u2022 Advertising: -$1,104',
+      '\u2022 Real Profit: $1,092 (18.4% margin)',
+      '',
+      'Amazon is your highest-revenue platform but lowest-margin. Three products are losing money. Pause their advertising campaigns and you recover about $800/month immediately.'
+    ].join('\n');
+
+  if (ql.includes('shopify'))
+    return [
+      'Shopify this month:',
+      '',
+      '\u2022 Revenue: $6,800',
+      '\u2022 Marketplace fees: -$290 (4.3% \u2014 much lower than Amazon)',
+      '\u2022 Product costs: -$2,040',
+      '\u2022 Shipping: -$614',
+      '\u2022 Refunds: -$272',
+      '\u2022 Real Profit: $2,184 (32.1% margin)',
+      '',
+      'Shopify is your best channel. No advertising costs, the lowest fee rate, and your Gold Hoop Earrings run at 67% margin \u2014 your strongest product.'
+    ].join('\n');
+
+  if (ql.includes('etsy'))
+    return [
+      'Etsy this month:',
+      '',
+      '\u2022 Revenue: $2,400',
+      '\u2022 Marketplace fees: -$228',
+      '\u2022 Product costs: -$720',
+      '\u2022 Shipping: -$320',
+      '\u2022 Real Profit: $571 (23.8% margin)',
+      '',
+      'Solid margin with no advertising needed. Your Beaded Friendship Set at 59% is your strongest Etsy product.'
+    ].join('\n');
+
+  if (ql.includes('product cost') || ql.includes('cogs') || ql.includes('supplier'))
+    return [
+      'Product Costs are what you paid your supplier for the products you sold this month.',
+      '',
+      'Total: $4,938',
+      '\u2022 Shopify: $2,040',
+      '\u2022 Amazon: $2,178',
+      '\u2022 Etsy: $720',
+      '',
+      'Currently 18 of 24 products have costs entered. Go to Product Costs to add the rest or upload a CSV.'
+    ].join('\n');
+
+  if (ql.includes('marketplace fee') || ql.includes('fee'))
+    return [
+      'Marketplace fees are what each platform charges you to sell on it.',
+      '',
+      'Total this month: $1,706',
+      '\u2022 Amazon: $1,188 (20% of Amazon revenue) \u2014 referral fees + FBA fulfillment',
+      '\u2022 Shopify: $290 (4.3%) \u2014 subscription + payment processing',
+      '\u2022 Etsy: $228 (9.5%) \u2014 transaction, payment, and listing fees',
+      '',
+      "Amazon's high fee rate is the main reason its margin is lower than Shopify even though it generates more revenue."
+    ].join('\n');
+
+  if (ql.includes('real profit') || ql.includes('profit'))
+    return [
+      'Your real profit this month is $3,847.',
+      '',
+      'Revenue:             $14,280',
+      '\u2500 Marketplace Fees:  -$1,706',
+      '\u2500 Product Costs:     -$4,938',
+      '\u2500 Advertising:       -$1,104',
+      '\u2500 Shipping:            -$934',
+      '\u2500 Refunds:             -$372',
+      '\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500',
+      'Real Profit:        +$3,847',
+      '',
+      'Click the Real Profit card on the dashboard to see this in full detail.'
+    ].join('\n');
+
+  if (ql.includes('payout'))
+    return [
+      'Payouts are the money each platform transfers to your bank.',
+      '',
+      '\u2022 Amazon: every 14 days. Last payout: $5,314 (Apr 1\u201314)',
+      '\u2022 Shopify: every 3 business days. Last payout: $6,238',
+      '\u2022 Etsy: weekly',
+      '',
+      'Payouts are different from real profit because platforms deduct their fees before sending you the money. Posivue reconciles both so you always see the full picture.'
+    ].join('\n');
+
+  return [
+    'I know your full April 2026 business data. Try asking:',
+    '',
+    '\u2022 Which products are losing money?',
+    '\u2022 What does overall profit margin mean?',
+    '\u2022 Which platform is most profitable?',
+    '\u2022 What is Ad Cost Ratio?',
+    '\u2022 How much did I spend on marketplace fees?',
+    '\u2022 What was my real profit this month?'
+  ].join('\n');
+}
+</script>
+
+<!-- Invite team member modal -->
+<div class="mo" id="moInvite">
+  <div class="modal" style="width:440px;max-width:96vw">
+    <button class="mc2" onclick="closeMo('moInvite')">✕ Close</button>
+    <div class="modal-t">Invite a team member</div>
+    <div class="modal-s">They'll receive an email with a link to join your Posivue account</div>
+    <div class="sf"><div class="sfl">Email address</div>
+      <input class="ami" placeholder="colleague@example.com" style="margin-top:4px"/>
+    </div>
+    <div class="sf" style="margin-top:14px"><div class="sfl">Role</div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <div style="flex:1;padding:12px;border-radius:10px;border:2px solid var(--green);background:var(--green-dim);cursor:pointer">
+          <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px">Admin</div>
+          <div style="font-size:11px;color:var(--muted)">Can view and edit everything except billing</div>
+        </div>
+        <div style="flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);cursor:pointer">
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px">Viewer</div>
+          <div style="font-size:11px;color:var(--muted)">Read-only access to dashboard and reports</div>
+        </div>
+      </div>
+    </div>
+    <button class="bp" style="width:100%;margin-top:18px;padding:12px" onclick="showInviteSent()">Send invite</button>
+    <div id="inviteSent" style="display:none;margin-top:12px" class="sbox">
+      <div style="font-size:20px;margin-bottom:6px">✉️</div>
+      <div style="font-size:13px;font-weight:600;color:var(--green)">Invite sent!</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">They'll receive an email with a link to join</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

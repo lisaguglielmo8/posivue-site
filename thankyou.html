@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>You're in — Posivue</title>
+<style>
+:root{--bg:#05080d;--panel:#0d131b;--green:#1dd98f;--text:#f5f7fa;--muted:#a6b3c2;--line:rgba(255,255,255,.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),var(--bg);background-size:60px 60px;color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.card{width:min(680px,100%);background:linear-gradient(180deg,#111925,var(--panel));border:1px solid var(--line);border-radius:28px;padding:48px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+.logo{font-size:26px;font-weight:800;letter-spacing:-.05em;margin-bottom:32px;}
+.logo span{color:var(--green);}
+.icon{font-size:52px;margin-bottom:20px;}
+h1{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.2;margin-bottom:12px;}
+.sub{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+
+.download-card{background:rgba(29,217,143,.08);border:1px solid rgba(29,217,143,.3);border-radius:16px;padding:28px;margin-bottom:32px;}
+.download-label{font-size:11px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.download-title{font-size:18px;font-weight:700;letter-spacing:-.03em;margin-bottom:6px;}
+.download-desc{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.download-btn{display:inline-block;background:var(--green);color:#04110b;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;}
+
+hr{border:none;border-top:1px solid var(--line);margin:28px 0;}
+
+.steps{text-align:left;display:flex;flex-direction:column;gap:18px;margin-bottom:28px;}
+.step{display:flex;gap:16px;align-items:flex-start;}
+.step-num{width:28px;height:28px;border-radius:50%;background:rgba(29,217,143,.12);color:var(--green);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.step p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+.back{display:inline-block;margin-top:4px;font-size:13px;color:var(--muted);text-decoration:none;}
+.back:hover{color:var(--green);}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Posi<span>vue</span></div>
+  <div class="icon">🟢</div>
+  <h1>You're in. Thank you.</h1>
+  <p class="sub">I'll be in touch personally — no spam, ever. In the meantime, your free resource is ready below.</p>
+
+  <div class="download-card">
+    <div class="download-label">Free download — yours now</div>
+    <div class="download-title">The Multi-Channel Seller Profit Checklist</div>
+    <div class="download-desc">10 numbers every Shopify, Etsy, and Amazon seller should know — with the actual calculations to work them out. Takes 20 minutes. Could change what you focus on.</div>
+    <a href="Posivue_Profit_Checklist.pdf" download class="download-btn">Download free checklist →</a>
+  </div>
+
+  <hr/>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h4>You'll hear from me personally</h4>
+        <p>I read every submission. If you shared your platforms or your biggest challenge, I'll follow up with something useful — not a sales pitch.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h4>You'll shape what gets built first</h4>
+        <p>As a founding member, your feedback directly influences the build order. The platforms most people select get prioritised first.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h4>Early rates while we run on file uploads</h4>
+        <p>Plans start at $9 a month while Posivue runs on file uploads, and move to the regular price once direct connections are live. Cancel anytime.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr/>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Questions? Email <a href="mailto:hello@posivue.com" style="color:var(--green);text-decoration:none;">hello@posivue.com</a></p>
+  <a href="/" class="back">← Back to posivue.com</a>
+</div>
+</body>
+</html>
